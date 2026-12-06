@@ -7,49 +7,59 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{
-  --paper:#f6f2ea; --paper2:#efe9db; --ink:#19181f; --muted:#726c5e; --accent:#3c4a9c; --line:#dcd5c3;
+  color-scheme:light dark;
+  --paper:#f6f2ea; --paper2:#efe9db; --ink:#19181f; --muted:#615b4e; --accent:#3c4a9c; --line:#dcd5c3;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --paper:#17161c; --paper2:#1e1c24; --ink:#f1ede3; --muted:#9b9486; --accent:#8b9aff; --line:#332f3a;
   }
 }
+:root[data-theme="light"]{color-scheme:light}
 :root[data-theme="dark"]{
+  color-scheme:dark;
   --paper:#17161c; --paper2:#1e1c24; --ink:#f1ede3; --muted:#9b9486; --accent:#8b9aff; --line:#332f3a;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 body{
   margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;
+  line-height:1.5;accent-color:var(--accent);caret-color:var(--accent);
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
   -webkit-font-smoothing:antialiased;
 }
+::selection{background:var(--accent);color:var(--paper)}
 .serif{font-family:'Fraunces',serif}
 .mono{font-family:'IBM Plex Mono',monospace}
 .wrap{max-width:800px;margin:0 auto;padding:0 24px}
 a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 16px;font-size:13px;z-index:50}
+.skip-link:focus{left:12px;top:12px}
 
 .nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
 .nav::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:21}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:800px;margin:0 auto}
-.nav-mark{font-weight:600;font-size:15px}
-.nav-links{display:flex;gap:26px;font-size:13px;color:var(--muted)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:10px 24px;max-width:800px;margin:0 auto}
+.nav-mark{font-weight:600;font-size:15px;padding:8px 4px;margin:-8px -4px}
+.nav-links{display:flex;gap:14px;font-size:13px;color:var(--muted)}
+.nav-links a{padding:8px 6px}
 .nav-links a:hover{color:var(--ink)}
 
 .hero{padding:56px 0 48px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}
 @media(max-width:720px){.hero{grid-template-columns:1fr}}
-.hero h1{font-size:46px;line-height:1.08;font-weight:600;margin:0 0 18px;letter-spacing:-.01em}
+.hero h1{font-size:clamp(2.125rem,5vw,2.875rem);line-height:1.08;font-weight:600;margin:0 0 18px;letter-spacing:-.01em}
 .hero .lead{font-size:16px;color:var(--muted);line-height:1.7;max-width:46ch;margin:0 0 26px}
 .loc{font-size:13px;color:var(--muted);margin-bottom:10px}
 .loc span{color:var(--accent)}
 .links{display:flex;flex-wrap:wrap;gap:9px}
-.lnk{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border:1px solid var(--line);border-radius:3px;font-size:13px}
+.lnk{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;min-height:40px;border:1px solid var(--line);border-radius:3px;font-size:13px;background:none;color:var(--ink);font-family:inherit;cursor:pointer}
 .lnk:hover{border-color:var(--accent);color:var(--accent)}
 .lnk.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .lnk.primary:hover{opacity:.85;color:var(--paper)}
+.ico{width:14px;height:14px;flex-shrink:0;display:inline-block}
 .wave-box{border:1px solid var(--line);border-radius:4px;background:var(--paper2);padding:14px}
 .wave-box canvas{display:block;width:100%;height:120px}
 .wave-cap{font-size:11px;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between}
@@ -63,8 +73,9 @@ section{padding:48px 0}
 .project.live .bar{background:var(--accent)}
 .project-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:7px}
 .project h3{font-size:17px;font-weight:600;margin:0;font-family:'IBM Plex Sans',sans-serif}
-.project-link{font-size:12px;color:var(--accent)}
+.project-link{font-size:12px;color:var(--accent);padding:6px 4px;margin:-6px -4px}
 .project-link:hover{text-decoration:underline}
+.project-status{font-size:12px;color:var(--muted)}
 .project p{font-size:14px;color:var(--muted);line-height:1.65;margin:0 0 12px;max-width:58ch}
 .stack{display:flex;flex-wrap:wrap;gap:7px}
 .stack span{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:3px 8px}
@@ -74,45 +85,56 @@ section{padding:48px 0}
 
 .about p{font-size:14.5px;line-height:1.75;color:var(--ink);max-width:62ch;margin:0 0 16px}
 .contact-list{margin-top:22px}
-.contact-row{display:flex;align-items:center;gap:10px;font-size:14px;padding:9px 0;border-top:1px solid var(--line);width:100%;background:none;border-left:none;border-right:none;border-bottom:none;font-family:inherit;color:var(--ink);text-align:left;cursor:pointer;text-decoration:none}
+.contact-row{display:flex;align-items:center;gap:10px;font-size:14px;padding:12px 0;min-height:44px;border-top:1px solid var(--line);width:100%;background:none;border-left:none;border-right:none;border-bottom:none;font-family:inherit;color:var(--ink);text-align:left;cursor:pointer;text-decoration:none}
 .contact-row:first-child{border-top:none}
-.contact-row i{width:16px;color:var(--muted)}
+.contact-row .ico{width:16px;height:16px;color:var(--muted)}
 .contact-row:hover{color:var(--accent)}
-.contact-row:hover i{color:var(--accent)}
+.contact-row:hover .ico{color:var(--accent)}
 .row-cta{margin-left:auto;font-size:12px;color:var(--muted)}
 .contact-row:hover .row-cta{color:var(--accent)}
 
-.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
-.drawer-overlay.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:340px;max-width:88vw;background:var(--paper);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .28s ease;z-index:31;padding:24px;padding-top:calc(24px + env(safe-area-inset-top,0px));overflow-y:auto}
-.drawer.open{transform:translateX(0)}
+dialog.drawer{
+  margin:0 0 0 auto;padding:24px;padding-top:calc(24px + env(safe-area-inset-top,0px));
+  width:340px;max-width:88vw;height:100dvh;max-height:none;
+  background:var(--paper);color:var(--ink);border:none;border-left:1px solid var(--line);
+  overflow-y:auto;
+}
+dialog.drawer::backdrop{background:rgba(0,0,0,.45)}
+@media (prefers-reduced-motion: no-preference){
+  dialog.drawer[open]{animation:drawer-in .22s ease-out}
+  @keyframes drawer-in{from{transform:translateX(24px);opacity:0}to{transform:translateX(0);opacity:1}}
+}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.drawer-close{background:none;border:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:4px}
+.drawer-close{background:none;border:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:8px;min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
 .drawer-close:hover{color:var(--ink)}
 .drawer-sub{font-size:12px;color:var(--muted);margin:0 0 20px}
 .drawer form{display:flex;flex-direction:column;gap:14px}
-.drawer label{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--muted)}
-.drawer input,.drawer textarea{font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:9px 11px;border:1px solid var(--line);border-radius:3px;background:var(--paper2);color:var(--ink)}
-.drawer input:focus,.drawer textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.drawer label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.drawer input,.drawer textarea{font-family:'IBM Plex Sans',sans-serif;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:3px;background:var(--paper2);color:var(--ink)}
+.drawer-note{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.5}
+.drawer-copy{background:none;border:none;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline}
 
 footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(--muted)}
 .footer-inner{display:flex;justify-content:space-between}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
 
-<div class="nav">
+<a href="#main-content" class="skip-link mono">Skip to content</a>
+
+<header class="nav">
   <div class="nav-inner">
     <a href="#top" class="nav-mark serif">hamza</a>
-    <div class="nav-links">
+    <nav class="nav-links" aria-label="Primary">
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
-    </div>
+    </nav>
   </div>
-</div>
+</header>
 
-<main class="wrap">
+<main id="main-content" class="wrap">
 
   <section id="top" class="hero">
     <div>
@@ -120,15 +142,15 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
       <h1 class="serif">Hamza Nasir</h1>
       <p class="lead">Self-taught developer. I build small, working things — an AI companion that actually talks back, a chatbot a few dozen people use daily, a Windows cleanup tool, a camera that turns your hand into a controller. Mostly Python and JavaScript, no framework I don't need.</p>
       <div class="links">
-        <a href="https://github.com/introvert47" target="_blank" rel="noopener" class="lnk"><i class="fa-brands fa-github"></i>GitHub</a>
-        <a href="https://www.linkedin.com/in/hamza-nasir-601644402/" target="_blank" rel="noopener" class="lnk"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
-        <span class="lnk"><i class="fa-brands fa-discord"></i>introvert_49</span>
-        <a href="mailto:hn3156259@gmail.com" class="lnk primary"><i class="fa-regular fa-envelope"></i>Email me</a>
+        <a href="https://github.com/introvert47" target="_blank" rel="noopener" class="lnk"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/hamza-nasir-601644402/" target="_blank" rel="noopener" class="lnk"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 0 0 4.96 2.48 2.48 0 0 0 0-4.96ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.86 0-2.15 1.45-2.15 2.96V21h-4V9Z"/></svg>LinkedIn</a>
+        <button type="button" class="lnk js-copy-discord" aria-label="Copy Discord handle introvert_49"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.26a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.26.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.04-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6.01-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg><span class="js-discord-label">introvert_49</span></button>
+        <a href="mailto:hn3156259@gmail.com" class="lnk primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>Email me</a>
       </div>
     </div>
-    <div class="wave-box">
+    <div class="wave-box" aria-hidden="true">
       <canvas id="wave"></canvas>
-      <div class="wave-cap mono"><span>voice · gesture · signal</span><span>live</span></div>
+      <div class="wave-cap mono"><span>voice · gesture · signal</span><span>waveform</span></div>
     </div>
   </section>
 
@@ -147,12 +169,12 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
       </div>
     </div>
 
-    <div class="project live">
+    <div class="project">
       <div class="bar"></div>
       <div>
         <div class="project-head">
           <h3>Optimus</h3>
-          <span class="project-link" style="color:var(--muted)">Private build</span>
+          <span class="project-status">Private build</span>
         </div>
         <p>A personal AI companion built to sound decisive instead of like a typical chatbot — speaks with a real voice through Fish Audio, remembers context across sessions, and messages first the moment you open it.</p>
         <div class="stack mono"><span>Cloudflare Workers</span><span>Cloudflare D1</span><span>Fish Audio</span><span>Vercel</span></div>
@@ -195,7 +217,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
       </div>
     </div>
 
-    <div class="project">
+    <div class="project live">
       <div class="bar"></div>
       <div>
         <div class="project-head">
@@ -207,7 +229,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
       </div>
     </div>
 
-    <div class="project">
+    <div class="project live">
       <div class="bar"></div>
       <div>
         <div class="project-head">
@@ -235,33 +257,34 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
     <p>I started by copying code from YouTube tutorials around when ChatGPT launched, then kept pulling things apart until I understood them well enough to write my own. No bootcamp, no CS classes yet — just a lot of broken builds and late nights fixing them, including picking up LLM fine-tuning along the way.</p>
     <p>I'd rather ship something useful than something that only looks good in a demo: a tool that actually speeds up a slow laptop, an assistant that remembers what you told it last week, a chatbot people come back to daily. If it doesn't hold up outside the pitch, it's not finished.</p>
     <div class="contact-list">
-      <button type="button" class="contact-row" id="openContactBtn"><i class="fa-solid fa-envelope"></i>Email<span class="row-cta">Message me</span></button>
-      <a class="contact-row" href="https://github.com/introvert47" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
-      <a class="contact-row" href="https://www.linkedin.com/in/hamza-nasir-601644402/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
-      <button type="button" class="contact-row" id="copyDiscordBtn"><i class="fa-brands fa-discord"></i>Discord<span class="row-cta" id="discordText">Copy</span></button>
+      <button type="button" class="contact-row" id="openContactBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>Email<span class="row-cta">Message me</span></button>
+      <a class="contact-row" href="https://github.com/introvert47" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub</a>
+      <a class="contact-row" href="https://www.linkedin.com/in/hamza-nasir-601644402/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 0 0 4.96 2.48 2.48 0 0 0 0-4.96ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.86 0-2.15 1.45-2.15 2.96V21h-4V9Z"/></svg>LinkedIn</a>
+      <button type="button" class="contact-row js-copy-discord" id="copyDiscordBtn"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.26a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.26.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.04-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6.01-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg>Discord · introvert_49<span class="row-cta" id="discordText">Copy</span></button>
     </div>
+    <div class="sr-only" aria-live="polite" id="liveStatus"></div>
   </section>
 
 </main>
 
-<footer class="wrap">
-  <div class="footer-inner mono"><span>© Hamza Nasir</span><span>Faisalabad</span></div>
+<footer>
+  <div class="wrap footer-inner mono"><span>© Hamza Nasir</span><span>Faisalabad</span></div>
 </footer>
 
-<div id="contactOverlay" class="drawer-overlay"></div>
-<aside id="contactDrawer" class="drawer">
+<dialog id="contactDrawer" class="drawer" aria-labelledby="drawerTitle">
   <div class="drawer-head">
-    <span class="serif" style="font-size:18px">Send a message</span>
+    <h2 id="drawerTitle" class="serif" style="font-size:18px;font-weight:500;margin:0">Send a message</h2>
     <button type="button" id="closeContactBtn" class="drawer-close" aria-label="Close">&times;</button>
   </div>
   <p class="drawer-sub mono">Opens your email app, addressed to hn3156259@gmail.com</p>
   <form id="contactForm">
-    <label class="mono">Name<input type="text" id="cName" required placeholder="Your name"></label>
-    <label class="mono">Email<input type="email" id="cEmail" required placeholder="your@email.com"></label>
+    <label class="mono">Name<input type="text" id="cName" required autocomplete="name" placeholder="Your name"></label>
+    <label class="mono">Email<input type="email" id="cEmail" required autocomplete="email" placeholder="your@email.com"></label>
     <label class="mono">Message<textarea id="cMessage" rows="5" required placeholder="Hey Hamza..."></textarea></label>
     <button type="submit" class="lnk primary" style="width:100%;justify-content:center">Send email</button>
+    <p class="drawer-note mono" id="drawerFeedback" aria-live="polite">No mail app configured? <button type="button" class="drawer-copy" id="copyEmailBtn">Copy hn3156259@gmail.com</button></p>
   </form>
-</aside>
+</dialog>
 
 <script>
 (function(){
@@ -270,8 +293,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function size(){const r=c.getBoundingClientRect();c.width=r.width*dpr;c.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
   size();window.addEventListener('resize',size);
-  const styles=getComputedStyle(document.documentElement);
-  const accent=styles.getPropertyValue('--accent').trim();
   let progress=0;
   function points(w,h,t){
     const pts=[];const n=140;
@@ -284,6 +305,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
   }
   function draw(){
     const r=c.getBoundingClientRect(),w=r.width,h=r.height;
+    const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     ctx.clearRect(0,0,w,h);
     if(progress<1 && !reduce) progress+=0.012;
     const t=performance.now()/1000;
@@ -295,16 +317,32 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
     if(!reduce || progress<1) requestAnimationFrame(draw);
   }
   draw();
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(reduce) draw()});
 })();
 
-const drawer=document.getElementById('contactDrawer'), overlay=document.getElementById('contactOverlay');
+const drawer=document.getElementById('contactDrawer');
 const openBtn=document.getElementById('openContactBtn'), closeBtn=document.getElementById('closeContactBtn');
-function openDrawer(){drawer.classList.add('open');overlay.classList.add('open')}
-function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('open')}
+let lastFocused=null;
+function openDrawer(){
+  lastFocused=document.activeElement;
+  drawer.showModal();
+  const firstInput=document.getElementById('cName');
+  if(firstInput) firstInput.focus();
+}
+function closeDrawer(){
+  drawer.close();
+}
+drawer.addEventListener('close',()=>{
+  if(lastFocused && typeof lastFocused.focus==='function') lastFocused.focus();
+});
+drawer.addEventListener('click',(e)=>{
+  if(e.target===drawer) closeDrawer();
+});
 openBtn && openBtn.addEventListener('click',openDrawer);
 closeBtn && closeBtn.addEventListener('click',closeDrawer);
-overlay && overlay.addEventListener('click',closeDrawer);
+
 const cForm=document.getElementById('contactForm');
+const drawerFeedback=document.getElementById('drawerFeedback');
 cForm && cForm.addEventListener('submit',function(e){
   e.preventDefault();
   const name=document.getElementById('cName').value.trim();
@@ -313,11 +351,45 @@ cForm && cForm.addEventListener('submit',function(e){
   const subject=encodeURIComponent('Portfolio contact from '+name);
   const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);
   window.location.href='mailto:hn3156259@gmail.com?subject='+subject+'&body='+body;
+  if(drawerFeedback){
+    drawerFeedback.innerHTML='Opening your email app. Nothing opened? <button type="button" class="drawer-copy" id="copyEmailBtn">Copy hn3156259@gmail.com</button>';
+    bindCopyEmail();
+  }
 });
-const discordBtn=document.getElementById('copyDiscordBtn');
-discordBtn && discordBtn.addEventListener('click',function(){
-  const t=document.getElementById('discordText');
-  if(navigator.clipboard){navigator.clipboard.writeText('introvert_49').then(()=>{t.textContent='Copied!';setTimeout(()=>t.textContent='Copy',1800)})}
+
+function copyText(text,onDone){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(onDone).catch(()=>fallbackCopy(text,onDone));
+  }else{
+    fallbackCopy(text,onDone);
+  }
+}
+function fallbackCopy(text,onDone){
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');onDone();}catch(e){}
+  document.body.removeChild(ta);
+}
+function bindCopyEmail(){
+  const btn=document.getElementById('copyEmailBtn');
+  btn && btn.addEventListener('click',()=>{
+    copyText('hn3156259@gmail.com',()=>{btn.textContent='Copied!'});
+  });
+}
+bindCopyEmail();
+
+const liveStatus=document.getElementById('liveStatus');
+document.querySelectorAll('.js-copy-discord').forEach((btn)=>{
+  btn.addEventListener('click',()=>{
+    copyText('introvert_49',()=>{
+      const heroLbl=btn.querySelector('.js-discord-label');
+      const rowCta=document.getElementById('discordText');
+      if(heroLbl){heroLbl.textContent='Copied!';setTimeout(()=>heroLbl.textContent='introvert_49',1800)}
+      if(rowCta && btn.id==='copyDiscordBtn'){rowCta.textContent='Copied!';setTimeout(()=>rowCta.textContent='Copy',1800)}
+      if(liveStatus) liveStatus.textContent='Discord handle introvert_49 copied to clipboard.';
+    });
+  });
 });
 </script>
 </body>
