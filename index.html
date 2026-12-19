@@ -3,394 +3,559 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hamza Nasir — Developer</title>
+<title>Hamza Nasir | Developer</title>
+<meta name="description" content="Self-taught developer from Faisalabad. Ori, an AI companion, and Lumo, a Material You launcher for Android.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
-  --paper:#f6f2ea; --paper2:#efe9db; --ink:#19181f; --muted:#615b4e; --accent:#3c4a9c; --line:#dcd5c3;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --paper:#17161c; --paper2:#1e1c24; --ink:#f1ede3; --muted:#9b9486; --accent:#8b9aff; --line:#332f3a;
-  }
-}
-:root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#17161c; --paper2:#1e1c24; --ink:#f1ede3; --muted:#9b9486; --accent:#8b9aff; --line:#332f3a;
+  --p:#3c4a9c;--on-p:#fff;--pc:#dfe3ff;--on-pc:#0b1450;
+  --s:#5b5f78;--sc:#e0e1f4;--on-sc:#181a2c;
+  --t:#7a4a8a;--tc:#f6d9ff;--on-tc:#2d0c3b;
+  --bg:#fbf8ff;--on-bg:#1a1b22;--sv:#e3e1ec;--on-sv:#46464f;--out:#777680;--ov:#c8c5d0;
+  --c-lo:#f5f2fb;--c:#efecf6;--c-hi:#e9e6f0;
+  --spring:cubic-bezier(.34,1.56,.64,1);--emph:cubic-bezier(.05,.7,.1,1);
+  --font:'Roboto Flex',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{
-  margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;
-  line-height:1.5;accent-color:var(--accent);caret-color:var(--accent);
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  -webkit-font-smoothing:antialiased;
-}
-::selection{background:var(--accent);color:var(--paper)}
-.serif{font-family:'Fraunces',serif}
-.mono{font-family:'IBM Plex Mono',monospace}
-.wrap{max-width:800px;margin:0 auto;padding:0 24px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+html,body{overflow-x:clip}
+body{-webkit-tap-highlight-color:transparent;margin:0;background:var(--bg);color:var(--on-bg);font-family:var(--font);font-size:16px;line-height:1.6;
+  padding-bottom:env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased;transition:background .5s,color .5s}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
-.skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 16px;font-size:13px;z-index:50}
-.skip-link:focus{left:12px;top:12px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+::selection{background:var(--pc);color:var(--on-pc)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:'Roboto Mono',monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--p);color:var(--on-p);padding:12px 20px;border-radius:99px;z-index:100}
+.skip:focus{left:12px}
+.ico{width:20px;height:20px;fill:currentColor;flex-shrink:0}
 
-.nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
-.nav::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:21}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:10px 24px;max-width:800px;margin:0 auto}
-.nav-mark{font-weight:600;font-size:15px;padding:8px 4px;margin:-8px -4px}
-.nav-links{display:flex;gap:14px;font-size:13px;color:var(--muted)}
-.nav-links a{padding:8px 6px}
-.nav-links a:hover{color:var(--ink)}
+/* nav */
+.nav{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:50;
+  display:flex;align-items:center;gap:4px;padding:6px;background:var(--c-hi);border-radius:99px;
+  box-shadow:0 2px 12px #0002;max-width:calc(100vw - 24px)}
+.nav a,.nav button{padding:10px 16px;border-radius:99px;font-size:14px;font-weight:500;border:0;background:none;cursor:pointer;
+  min-height:40px;display:inline-flex;align-items:center;transition:background .3s,border-radius .3s var(--spring)}
+.nav a:hover,.nav button:hover{background:var(--sc)}
+.nav a.on{background:var(--pc);color:var(--on-pc);font-weight:700}
+.nav .mark{font-weight:800;font-stretch:120%;padding:10px 14px;letter-spacing:-.02em}
+.nav button .ico{width:18px;height:18px}
+.nav .m{display:none}.nav a .ic{display:none}.nav button .ic{display:inline-flex}
+.nav .mark.on{background:none;font-weight:800}
 
-.hero{padding:56px 0 48px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}
-@media(max-width:720px){.hero{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(2.125rem,5vw,2.875rem);line-height:1.08;font-weight:600;margin:0 0 18px;letter-spacing:-.01em}
-.hero .lead{font-size:16px;color:var(--muted);line-height:1.7;max-width:46ch;margin:0 0 26px}
-.loc{font-size:13px;color:var(--muted);margin-bottom:10px}
-.loc span{color:var(--accent)}
-.links{display:flex;flex-wrap:wrap;gap:9px}
-.lnk{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;min-height:40px;border:1px solid var(--line);border-radius:3px;font-size:13px;background:none;color:var(--ink);font-family:inherit;cursor:pointer}
-.lnk:hover{border-color:var(--accent);color:var(--accent)}
-.lnk.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.lnk.primary:hover{opacity:.85;color:var(--paper)}
-.ico{width:14px;height:14px;flex-shrink:0;display:inline-block}
-.wave-box{border:1px solid var(--line);border-radius:4px;background:var(--paper2);padding:14px}
-.wave-box canvas{display:block;width:100%;height:120px}
-.wave-cap{font-size:11px;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border:0;border-radius:24px;
+  font-weight:600;font-size:15px;cursor:pointer;background:var(--p);color:var(--on-p);
+  transition:border-radius .35s var(--spring),transform .35s var(--spring),background .3s,box-shadow .3s}
+.btn:hover{box-shadow:0 3px 10px #0003;border-radius:16px}
+.btn:active{border-radius:10px;transform:scale(.96)}
+.btn.tonal{background:var(--sc);color:var(--on-sc)}
+.btn.out{background:none;color:var(--p);box-shadow:inset 0 0 0 1.5px var(--out)}
+.btn.out:hover{box-shadow:inset 0 0 0 1.5px var(--p)}
+.btn.lg{height:56px;padding:0 30px;font-size:16px;border-radius:28px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:500;
+  background:var(--sc);color:var(--on-sc)}
+.chip.t{background:var(--tc);color:var(--on-tc)}
+.chip.o{background:none;box-shadow:inset 0 0 0 1px currentColor;opacity:.85}
 
-section{padding:48px 0}
-.label{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--ink);margin:0 0 26px}
+/* hero */
+.hero{padding:132px 0 72px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:104px}}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+h1{font-size:clamp(3.2rem,10vw,7rem);line-height:.92;font-weight:850;font-stretch:112%;letter-spacing:-.045em;margin:0 0 26px}
+h1 em{font-style:normal;color:var(--p)}
+.lead{font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.6;color:var(--on-sv);max-width:34em;margin:0 0 32px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.blob-wrap{display:grid;place-items:center;position:relative;aspect-ratio:1;max-width:420px;width:100%;margin:0 auto}
+.blob{position:absolute;inset:6%;background:linear-gradient(140deg,var(--p),var(--t));
+  animation:morph 9s var(--emph) infinite alternate;display:grid;place-items:center}
+.blob2{position:absolute;inset:0;background:var(--pc);animation:morph 12s var(--emph) infinite alternate-reverse;opacity:.9}
+.blob b{font-size:clamp(6rem,18vw,11rem);font-weight:900;font-stretch:125%;color:var(--on-p);line-height:1;position:relative}
+@keyframes morph{
+  0%{border-radius:50% 50% 50% 50%/50% 50% 50% 50%;transform:rotate(0)}
+  33%{border-radius:62% 38% 46% 54%/46% 60% 40% 54%;transform:rotate(8deg)}
+  66%{border-radius:38% 62% 60% 40%/58% 38% 62% 42%;transform:rotate(-6deg)}
+  100%{border-radius:30% 70% 34% 66%/66% 34% 70% 30%;transform:rotate(12deg)}}
 
-.project{display:grid;grid-template-columns:4px 1fr;gap:20px;padding:26px 0;border-top:1px solid var(--line)}
-.project:last-child{padding-bottom:0}
-.project .bar{background:var(--line);border-radius:2px}
-.project.live .bar{background:var(--accent)}
-.project-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:7px}
-.project h3{font-size:17px;font-weight:600;margin:0;font-family:'IBM Plex Sans',sans-serif}
-.project-link{font-size:12px;color:var(--accent);padding:6px 4px;margin:-6px -4px}
-.project-link:hover{text-decoration:underline}
-.project-status{font-size:12px;color:var(--muted)}
-.project p{font-size:14px;color:var(--muted);line-height:1.65;margin:0 0 12px;max-width:58ch}
-.stack{display:flex;flex-wrap:wrap;gap:7px}
-.stack span{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:3px 8px}
+/* sections */
+section{padding:64px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--p);margin:0 0 10px}
+h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1;font-weight:800;font-stretch:108%;letter-spacing:-.03em;margin:0 0 36px}
+h3{margin:0;font-weight:750;letter-spacing:-.02em}
 
-.skills-flow{display:flex;flex-wrap:wrap;gap:9px}
-.skills-flow span{font-size:13px;border:1px solid var(--line);border-radius:3px;padding:8px 13px;background:var(--paper2)}
+/* feature cards */
+.feat{border-radius:48px 48px 48px 140px;padding:clamp(24px,5vw,56px);margin-bottom:28px;overflow:hidden;position:relative}
+.feat.ori{background:var(--pc);color:var(--on-pc)}
+.feat.lumo{background:var(--tc);color:var(--on-tc);border-radius:140px 48px 48px 48px}
+@media(max-width:640px){.feat{border-radius:36px 36px 36px 80px}.feat.lumo{border-radius:80px 36px 36px 36px}}
+.fhead{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-bottom:18px}
+.fmark{width:72px;height:72px;display:grid;place-items:center;font-size:2.2rem;font-weight:900;background:var(--p);color:var(--on-p);
+  border-radius:50% 50% 50% 14%;transition:border-radius .6s var(--spring),transform .6s var(--spring)}
+.feat:hover .fmark{border-radius:30%;transform:rotate(-8deg) scale(1.06)}
+.lumo .fmark{background:var(--t);color:#fff;border-radius:14% 50% 50% 50%}
+.fhead h3{font-size:clamp(2.4rem,6vw,4rem);font-stretch:115%;line-height:1}
+.tag{font-size:clamp(1.05rem,2vw,1.35rem);max-width:36em;margin:0 0 22px;line-height:1.45;font-weight:450}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:30px 0}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--bg);color:var(--on-bg);border-radius:28px;padding:18px 20px}
+.stat:nth-child(2){border-radius:28px 28px 28px 8px}.stat:nth-child(3){border-radius:8px 28px 28px 28px}
+.stat strong{display:block;font-size:2.4rem;font-weight:850;font-stretch:115%;letter-spacing:-.04em;line-height:1.05;color:var(--p)}
+.lumo .stat strong{color:var(--t)}
+.stat span{font-size:13px;color:var(--on-sv)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.cols.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:820px){.cols.two{grid-template-columns:1fr}}
+.col{background:var(--bg);color:var(--on-bg);border-radius:32px;padding:24px}
+.col h4{margin:0 0 12px;font-size:1.05rem;font-weight:750}
+.col ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.col li{font-size:14.5px;line-height:1.5;padding-left:20px;position:relative;color:var(--on-sv)}
+.col li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--p);border-radius:50% 50% 50% 20%}
+.lumo .col li::before{background:var(--t)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.flow .n{background:var(--bg);color:var(--on-bg);padding:10px 16px;border-radius:16px;font-size:13.5px;font-weight:600}
+.flow .n small{display:block;font-weight:400;color:var(--on-sv);font-size:11.5px}
+.flow .n.k{background:var(--p);color:var(--on-p)}
+.flow .a{opacity:.6;font-weight:700}
+.note{font-size:14px;margin:18px 0 0;max-width:60em;opacity:.9}
+.stackrow{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.sub{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:26px 0 12px;opacity:.75}
 
-.about p{font-size:14.5px;line-height:1.75;color:var(--ink);max-width:62ch;margin:0 0 16px}
-.contact-list{margin-top:22px}
-.contact-row{display:flex;align-items:center;gap:10px;font-size:14px;padding:12px 0;min-height:44px;border-top:1px solid var(--line);width:100%;background:none;border-left:none;border-right:none;border-bottom:none;font-family:inherit;color:var(--ink);text-align:left;cursor:pointer;text-decoration:none}
-.contact-row:first-child{border-top:none}
-.contact-row .ico{width:16px;height:16px;color:var(--muted)}
-.contact-row:hover{color:var(--accent)}
-.contact-row:hover .ico{color:var(--accent)}
-.row-cta{margin-left:auto;font-size:12px;color:var(--muted)}
-.contact-row:hover .row-cta{color:var(--accent)}
+/* lumo demo */
+.demo{background:var(--bg);color:var(--on-bg);border-radius:36px;padding:24px;margin:28px 0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.demo{grid-template-columns:1fr}}
+.demo h4{margin:0 0 4px;font-size:1.05rem;font-weight:750}
+.demo p{margin:0 0 14px;font-size:14px;color:var(--on-sv)}
+.shapes{display:flex;gap:12px;flex-wrap:wrap}
+.shape{width:64px;height:64px;background:var(--pc);color:var(--on-pc);display:grid;place-items:center;font-size:11px;font-weight:700;
+  transition:border-radius .5s var(--spring),transform .4s var(--spring);cursor:default}
+.shape:hover{transform:scale(1.12) rotate(-6deg)}
+.shape:nth-child(1){border-radius:50%}.shape:nth-child(2){border-radius:34%}
+.shape:nth-child(3){border-radius:20%}.shape:nth-child(4){border-radius:50% 50% 8% 50%}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:48px;height:48px;border:0;cursor:pointer;border-radius:50%;transition:border-radius .4s var(--spring),transform .4s var(--spring);
+  box-shadow:inset 0 0 0 3px var(--bg),0 0 0 0 var(--p)}
+.sw:hover{border-radius:30%;transform:scale(1.08)}
+.sw[aria-pressed="true"]{border-radius:30%;box-shadow:inset 0 0 0 3px var(--bg),0 0 0 3px var(--on-bg)}
 
-dialog.drawer{
-  margin:0 0 0 auto;padding:24px;padding-top:calc(24px + env(safe-area-inset-top,0px));
-  width:340px;max-width:88vw;height:100dvh;max-height:none;
-  background:var(--paper);color:var(--ink);border:none;border-left:1px solid var(--line);
-  overflow-y:auto;
+/* more builds */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:var(--c);border-radius:32px;padding:26px;display:flex;flex-direction:column;gap:12px;
+  transition:border-radius .5s var(--spring),transform .5s var(--spring),background .3s}
+.card:nth-child(3n+2){border-radius:32px 32px 32px 90px}.card:nth-child(3n){border-radius:90px 32px 32px 32px}
+.card:hover{border-radius:48px;background:var(--c-hi);transform:translateY(-4px)}
+.card h3{font-size:1.35rem}
+.card p{margin:0;font-size:14.5px;color:var(--on-sv);flex:1}
+.card .foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.card .chips{display:flex;flex-wrap:wrap;gap:6px}
+.card .chips .chip{height:26px;font-size:12px;padding:0 10px;border-radius:8px}
+.lnk{font-size:14px;font-weight:700;color:var(--p);padding:8px 14px;border-radius:99px;background:var(--pc);color:var(--on-pc);
+  transition:border-radius .3s var(--spring)}
+.lnk:hover{border-radius:10px}
+.priv{font-size:13px;color:var(--on-sv);padding:8px 0}
+
+/* skills */
+.chips-big{display:flex;flex-wrap:wrap;gap:10px}
+.chips-big span{padding:12px 20px;border-radius:16px;background:var(--c-hi);font-weight:550;font-size:15px;
+  transition:border-radius .4s var(--spring),background .3s,transform .4s var(--spring)}
+.chips-big span:nth-child(3n){border-radius:99px}
+.chips-big span:hover{background:var(--pc);color:var(--on-pc);border-radius:99px;transform:translateY(-3px)}
+
+/* about/contact */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:start}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.about p{font-size:1.1rem;line-height:1.7;margin:0 0 18px;color:var(--on-bg);max-width:34em}
+.clist{background:var(--c-lo);border-radius:36px;padding:10px;display:grid;gap:4px}
+.crow{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:26px;background:none;border:0;width:100%;text-align:left;
+  cursor:pointer;min-height:56px;font-size:15.5px;font-weight:550;transition:background .3s,border-radius .4s var(--spring)}
+.crow:hover{background:var(--pc);color:var(--on-pc);border-radius:16px}
+.crow .ico{color:var(--p)}
+.crow small{margin-left:auto;font-weight:500;color:var(--on-sv);font-size:13px}
+footer{padding:40px 0 56px;color:var(--on-sv);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* dialog */
+dialog{border:0;padding:28px;border-radius:32px;background:var(--c-hi);color:var(--on-bg);width:min(440px,calc(100vw - 32px))}
+dialog::backdrop{background:#0007;backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .45s var(--spring)}
+@keyframes pop{from{transform:scale(.88);opacity:0}to{transform:none;opacity:1}}
+dialog h3{font-size:1.6rem;margin-bottom:4px}
+dialog .sub2{margin:0 0 18px;font-size:13.5px;color:var(--on-sv)}
+dialog form{display:grid;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--on-sv)}
+.field input,.field textarea{font:inherit;font-size:16px;font-weight:400;color:var(--on-bg);padding:14px 16px;border:0;border-radius:16px;
+  background:var(--c);box-shadow:inset 0 0 0 1px var(--out);transition:box-shadow .2s}
+.field input:focus,.field textarea:focus{outline:0;box-shadow:inset 0 0 0 2.5px var(--p)}
+.dact{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.fb{font-size:13px;color:var(--on-sv);margin:4px 0 0}
+.fb button{background:none;border:0;color:var(--p);text-decoration:underline;cursor:pointer;padding:0}
+
+/* phone */
+@media(max-width:640px){
+  html{scroll-padding-top:16px}
+  body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .wrap{padding:0 16px}
+  .nav{top:auto;bottom:0;left:0;right:0;transform:none;max-width:none;width:100%;border-radius:28px 28px 0 0;
+    padding:10px 8px calc(10px + env(safe-area-inset-bottom));justify-content:space-around;gap:0;box-shadow:0 -2px 16px #0003}
+  .nav a,.nav button{flex:1;flex-direction:column;justify-content:center;gap:4px;padding:0;min-height:0;font-size:12px;font-weight:600;background:none!important}
+  .nav a .ic,.nav button .ic{display:grid;place-items:center;width:60px;height:32px;border-radius:16px;transition:background .3s}
+  .nav .ic .ico{width:24px;height:24px}
+  .nav a.on .ic{background:var(--pc);color:var(--on-pc)}
+  .nav .d{display:none}.nav .m{display:inline}
+  .nav .mark,.nav .mark.on{font-stretch:100%;letter-spacing:0;padding:0;font-weight:600}
+  .hero{padding:44px 0 32px;gap:24px}
+  .blob-wrap{max-width:170px;order:-1;margin:0}
+  h1{font-size:clamp(3.4rem,18vw,4.8rem);margin-bottom:20px}
+  .hero .row .btn,.feat .row .btn{flex:1 1 100%}
+  section{padding:36px 0}
+  h2{margin-bottom:22px}
+  .feat{padding:22px 18px;border-radius:32px 32px 32px 72px;margin-bottom:20px}
+  .feat.lumo{border-radius:72px 32px 32px 32px}
+  .fmark{width:56px;height:56px;font-size:1.7rem}
+  .stats{gap:8px;margin:22px 0}
+  .stat{padding:14px 16px;border-radius:22px!important}
+  .stat strong{font-size:1.9rem}
+  .col{padding:20px;border-radius:26px}
+  .flow .a{display:none}
+  .flow .n{padding:8px 12px;font-size:12.5px;flex:1 1 calc(50% - 8px)}
+  .demo{padding:20px;border-radius:28px}
+  .sw{width:44px;height:44px}
+  .card,.card:nth-child(n){padding:22px;border-radius:28px 28px 28px 64px}
+  .card:hover{transform:none}
+  .chips-big span{padding:10px 16px;font-size:14px}
+  .about p{font-size:1.02rem}
+  .crow{padding:14px 16px}
+  .crow small{font-size:12px}
+  dialog{margin:auto 0 0;width:100%;max-width:none;border-radius:28px 28px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+  dialog[open]{animation:sheet .4s var(--emph)}
+  @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+  footer{padding:20px 0 8px}
 }
-dialog.drawer::backdrop{background:rgba(0,0,0,.45)}
-@media (prefers-reduced-motion: no-preference){
-  dialog.drawer[open]{animation:drawer-in .22s ease-out}
-  @keyframes drawer-in{from{transform:translateX(24px);opacity:0}to{transform:translateX(0);opacity:1}}
-}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.drawer-close{background:none;border:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:8px;min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
-.drawer-close:hover{color:var(--ink)}
-.drawer-sub{font-size:12px;color:var(--muted);margin:0 0 20px}
-.drawer form{display:flex;flex-direction:column;gap:14px}
-.drawer label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
-.drawer input,.drawer textarea{font-family:'IBM Plex Sans',sans-serif;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:3px;background:var(--paper2);color:var(--ink)}
-.drawer-note{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.5}
-.drawer-copy{background:none;border:none;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline}
 
-footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(--muted)}
-.footer-inner{display:flex;justify-content:space-between}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* motion (transform + opacity only) */
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes bloom{from{opacity:0;transform:scale(.6) rotate(-14deg)}to{opacity:1;transform:none}}
+.hero .badges,.hero h1,.hero .lead,.hero .row{animation:up .9s var(--emph) both}
+.hero .badges{animation-delay:.05s}.hero h1{animation-delay:.15s}.hero .lead{animation-delay:.28s}.hero .row{animation-delay:.4s}
+.blob-wrap{animation:bloom 1.1s var(--spring) .1s both}
+.paused .blob,.paused .blob2{animation-play-state:paused}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--p);transform:scaleX(0);transform-origin:0 50%;z-index:60;will-change:transform}
+.card{transition:border-radius .5s var(--spring),transform .5s var(--spring),background .3s,opacity .7s var(--emph)}
+.chips-big span{transition:border-radius .4s var(--spring),background .3s,transform .6s var(--emph),opacity .6s var(--emph)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .7s var(--emph),transform .8s var(--emph)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
+<script>
+/* Material-style tonal scheme from a seed hue */
+var SEED=262,MODE='auto';
+function scheme(h,d){
+  var c=function(H,s,l){return 'hsl('+(((H%360)+360)%360)+' '+s+'% '+l+'%)'},t=h+60,r=document.documentElement.style,v;
+  v=d?{p:c(h,70,80),'on-p':c(h,60,16),pc:c(h,45,28),'on-pc':c(h,80,90),s:c(h,25,75),sc:c(h,22,28),'on-sc':c(h,40,90),
+    t:c(t,45,78),tc:c(t,32,26),'on-tc':c(t,60,90),bg:c(h,16,8),'on-bg':c(h,15,90),sv:c(h,12,26),'on-sv':c(h,14,76),out:c(h,10,58),ov:c(h,12,28),
+    'c-lo':c(h,14,11),c:c(h,14,14),'c-hi':c(h,14,18)}
+   :{p:c(h,55,38),'on-p':'#fff',pc:c(h,85,90),'on-pc':c(h,70,13),s:c(h,22,40),sc:c(h,40,88),'on-sc':c(h,35,14),
+    t:c(t,40,36),tc:c(t,65,90),'on-tc':c(t,60,13),bg:c(h,40,98),'on-bg':c(h,15,10),sv:c(h,25,91),'on-sv':c(h,12,30),out:c(h,8,46),ov:c(h,20,80),
+    'c-lo':c(h,34,96),c:c(h,30,94),'c-hi':c(h,28,91)};
+  for(var k in v)r.setProperty('--'+k,v[k]);
+  r.colorScheme=d?'dark':'light';
+}
+function apply(){var d=MODE==='dark'||(MODE==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);scheme(SEED,d)}
+apply();
+</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M4.98 3.5a2.48 2.48 0 1 0 0 4.96 2.48 2.48 0 0 0 0-4.96ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.86 0-2.15 1.45-2.15 2.96V21h-4V9Z"/></symbol>
+  <symbol id="i-dc" viewBox="0 0 24 24"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.26a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.26.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.04-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6.01-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></symbol>
+  <symbol id="i-ml" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 3.2V18h16V7.2l-8 5.3-8-5.3Zm1.2-1.2L12 10.5 18.8 6H5.2Z"/></symbol>
+  <symbol id="i-mo" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></symbol>
+  <symbol id="i-hm" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3Z"/></symbol>
+  <symbol id="i-pr" viewBox="0 0 24 24"><path d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z"/></symbol>
+  <symbol id="i-sk" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5v-2Z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.6-3.6L18 10l-6 6-6-6 1.4-1.4L11 12.2V3ZM5 18h14v2H5v-2Z"/></symbol>
+</svg>
 
-<a href="#main-content" class="skip-link mono">Skip to content</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<a href="#main" class="skip">Skip to content</a>
 
-<header class="nav">
-  <div class="nav-inner">
-    <a href="#top" class="nav-mark serif">hamza</a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+<nav class="nav" aria-label="Primary">
+  <a href="#top" class="mark"><span class="ic"><svg class="ico"><use href="#i-hm"/></svg></span><span class="d">hamza</span><span class="m">Home</span></a>
+  <a href="#projects"><span class="ic"><svg class="ico"><use href="#i-pr"/></svg></span>Projects</a>
+  <a href="#skills"><span class="ic"><svg class="ico"><use href="#i-sk"/></svg></span>Skills</a>
+  <a href="#contact"><span class="ic"><svg class="ico"><use href="#i-ml"/></svg></span>Contact</a>
+  <button type="button" id="modeBtn" aria-label="Switch colour mode"><span class="ic"><svg class="ico"><use href="#i-mo"/></svg></span><span class="m">Theme</span></button>
+</nav>
 
-<main id="main-content" class="wrap">
+<main id="main">
+<div class="wrap">
 
-  <section id="top" class="hero">
+  <header class="hero" id="top">
     <div>
-      <div class="loc mono">Faisalabad, Pakistan · <span>open to work</span></div>
-      <h1 class="serif">Hamza Nasir</h1>
-      <p class="lead">Self-taught developer. I build small, working things — an AI companion that actually talks back, a chatbot a few dozen people use daily, a Windows cleanup tool, a camera that turns your hand into a controller. Mostly Python and JavaScript, no framework I don't need.</p>
-      <div class="links">
-        <a href="https://github.com/introvert47" target="_blank" rel="noopener" class="lnk"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub</a>
-        <a href="https://www.linkedin.com/in/hamza-nasir-601644402/" target="_blank" rel="noopener" class="lnk"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 0 0 4.96 2.48 2.48 0 0 0 0-4.96ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.86 0-2.15 1.45-2.15 2.96V21h-4V9Z"/></svg>LinkedIn</a>
-        <button type="button" class="lnk js-copy-discord" aria-label="Copy Discord handle introvert_49"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.26a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.26.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.04-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6.01-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg><span class="js-discord-label">introvert_49</span></button>
-        <a href="mailto:hn3156259@gmail.com" class="lnk primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>Email me</a>
+      <div class="badges">
+        <span class="chip">Faisalabad, Pakistan</span>
+        <span class="chip t">Open to work</span>
+      </div>
+      <h1>Hamza<br><em>Nasir</em></h1>
+      <p class="lead">Self-taught developer. I build small, working things: an AI companion that actually talks back, a chatbot a few dozen people use daily, a Windows cleanup tool, a camera that turns your hand into a controller. Mostly Python and JavaScript, no framework I don't need.</p>
+      <div class="row">
+        <a class="btn lg" href="#projects">See my work <svg class="ico"><use href="#i-ar"/></svg></a>
+        <a class="btn lg tonal" href="mailto:hn3156259@gmail.com"><svg class="ico"><use href="#i-ml"/></svg>Email me</a>
       </div>
     </div>
-    <div class="wave-box" aria-hidden="true">
-      <canvas id="wave"></canvas>
-      <div class="wave-cap mono"><span>voice · gesture · signal</span><span>waveform</span></div>
-    </div>
-  </section>
+    <div class="blob-wrap" aria-hidden="true"><div class="blob2"></div><div class="blob"><b>H</b></div></div>
+  </header>
 
   <section id="projects">
-    <h2 class="label">What I've built</h2>
+    <p class="eyebrow">Featured projects</p>
+    <h2>My two best builds</h2>
 
-    <div class="project live">
-      <div class="bar"></div>
-      <div>
-        <div class="project-head">
-          <h3>Ori</h3>
-          <a href="https://ori-002.vercel.app/" target="_blank" rel="noopener" class="project-link">Try it</a>
-        </div>
-        <p>A full-stack AI companion built solo — an adaptive persona instead of a generic assistant, persistent memory across conversations, multilingual, and able to read files, images, and video you send it. A load balancer rotates across 7 API keys between Groq and Gemini with automatic failover, keeping it reliable on free-tier limits, with per-user rate limiting and full chat history.</p>
-        <div class="stack mono"><span>Groq</span><span>Gemini</span><span>Cloudflare Workers</span><span>Cloudflare D1</span><span>Firebase Auth</span><span>Vercel</span></div>
+    <!-- ORI -->
+    <article class="feat ori rv">
+      <div class="fhead">
+        <div class="fmark" aria-hidden="true">O</div>
+        <h3>Ori</h3>
+        <span class="chip o">v1.4</span><span class="chip o">Web + Android</span>
       </div>
-    </div>
+      <p class="tag">An AI friend that remembers you, adapts to you, and can write first. It streams replies, understands photos and files, and on Android it can message you to pick up a chat you left unfinished.</p>
+      <div class="row">
+        <a class="btn" href="https://ori-002.vercel.app/" target="_blank" rel="noopener">Open Ori <svg class="ico"><use href="#i-ar"/></svg></a>
+        <a class="btn tonal" href="https://github.com/introvert47/ori/releases/latest" target="_blank" rel="noopener"><svg class="ico"><use href="#i-dl"/></svg>Android app</a>
+        <a class="btn out" href="https://github.com/introvert47/ori" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg>Source</a>
+      </div>
 
-    <div class="project">
-      <div class="bar"></div>
-      <div>
-        <div class="project-head">
-          <h3>Optimus</h3>
-          <span class="project-status">Private build</span>
-        </div>
-        <p>A personal AI companion built to sound decisive instead of like a typical chatbot — speaks with a real voice through Fish Audio, remembers context across sessions, and messages first the moment you open it.</p>
-        <div class="stack mono"><span>Cloudflare Workers</span><span>Cloudflare D1</span><span>Fish Audio</span><span>Vercel</span></div>
+      <div class="stats">
+        <div class="stat"><strong>1.4</strong><span>Current release</span></div>
+        <div class="stat"><strong>40</strong><span>Messages per 5 hours, signed in</span></div>
+        <div class="stat"><strong>18 MB</strong><span>Per message for photos and files</span></div>
+        <div class="stat"><strong>09–21</strong><span>Hours when Ori may write first</span></div>
       </div>
-    </div>
 
-    <div class="project live">
-      <div class="bar"></div>
-      <div>
-        <div class="project-head">
-          <h3>Resonance Lab</h3>
-          <a href="https://resonance-lab-04.vercel.app/" target="_blank" rel="noopener" class="project-link">Try it</a>
-        </div>
-        <p>An interactive frequency and binaural-beat synthesizer — a live oscilloscope and theremin you play with your cursor, a stereo binaural engine that targets specific brainwave states (delta through gamma), solfeggio presets like 432Hz and 528Hz, and layered ambient textures like pink noise and octave drones.</p>
-        <div class="stack mono"><span>JavaScript</span><span>Web Audio API</span><span>Canvas</span><span>Vercel</span></div>
+      <div class="cols">
+        <div class="col"><h4>Chat</h4><ul>
+          <li>Streaming replies with safe Markdown, code copy buttons and tables</li>
+          <li>Edit a sent message, regenerate, or stop a reply mid-write</li>
+          <li>Voice input on the web, chat export, quick starters</li></ul></div>
+        <div class="col"><h4>Memory</h4><ul>
+          <li>Learns durable facts about you and uses them in later chats</li>
+          <li>Memory Bank to view, edit, delete or pause everything stored</li>
+          <li>Long chats are summarised; works in every language</li></ul></div>
+        <div class="col"><h4>Writes first</h4><ul>
+          <li>Picks up an unfinished chat or checks in after a few quiet days</li>
+          <li>At most once per day, in your own time zone</li>
+          <li>Stops after three ignored messages; opt-in only</li></ul></div>
       </div>
-    </div>
 
-    <div class="project live">
-      <div class="bar"></div>
-      <div>
-        <div class="project-head">
-          <h3>AI Freaks</h3>
-          <a href="https://ai-freaks.vercel.app/" target="_blank" rel="noopener" class="project-link">Try it</a>
-        </div>
-        <p>A quick, no-friction AI chat you can talk to with voice — paste your own Gemini key and go, no account or backend required. Built for a fast answer, not a full product.</p>
-        <div class="stack mono"><span>Gemini API</span><span>Web Speech API</span><span>JavaScript</span><span>Vercel</span></div>
+      <p class="sub">How it works</p>
+      <div class="flow" role="img" aria-label="Web and Android clients call a Cloudflare Worker, which uses D1, a Durable Object, Groq, Gemini and Firebase Cloud Messaging">
+        <span class="n">Web<small>one index.html</small></span><span class="a">+</span>
+        <span class="n">Android<small>Capacitor</small></span><span class="a">→</span>
+        <span class="n k">Cloudflare Worker<small>Firebase token check</small></span><span class="a">→</span>
+        <span class="n">D1<small>chats, memory</small></span>
+        <span class="n">Durable Object<small>key rate limiter</small></span>
+        <span class="n">Groq<small>primary text</small></span>
+        <span class="n">Gemini<small>files, fallback</small></span>
+        <span class="n">FCM<small>push</small></span>
       </div>
-    </div>
+      <p class="note">Several API keys per provider rotate automatically, so free-tier limits don't take it down. Every send carries a request id, so a retry after a dropped connection never answers twice. Guests get 10 messages and no server-side history; deleting an account removes everything stored with it. No ads, no tracking scripts.</p>
+      <div class="stackrow">
+        <span class="chip">Groq</span><span class="chip">Gemini</span><span class="chip">Cloudflare Workers</span><span class="chip">Cloudflare D1</span>
+        <span class="chip">Durable Objects</span><span class="chip">Firebase Auth</span><span class="chip">Capacitor</span><span class="chip">Vercel</span>
+      </div>
+      <p class="note">Status: feature-complete and in maintenance mode.</p>
+    </article>
 
-    <div class="project">
-      <div class="bar"></div>
-      <div>
-        <div class="project-head">
-          <h3>Nexus Optimizer</h3>
-          <a href="https://github.com/introvert47/nexus_optimizer" target="_blank" rel="noopener" class="project-link">View repo</a>
-        </div>
-        <p>A Windows cleanup tool with a built-in AI assistant that explains what each tweak does before you run it. Packaged into one .exe with PyInstaller — no Python install needed.</p>
-        <div class="stack mono"><span>Python</span><span>Gemini</span><span>PyInstaller</span><span>PowerShell</span></div>
+    <!-- LUMO -->
+    <article class="feat lumo rv">
+      <div class="fhead">
+        <div class="fmark" aria-hidden="true">L</div>
+        <h3>Lumo</h3>
+        <span class="chip o">v0.1.0</span><span class="chip o">Android 8.0+</span>
       </div>
-    </div>
+      <p class="tag">A lightweight, Pixel-style Material You launcher. It pulls its colours from your wallpaper, themes the home screen, drawer, folders and settings together, and is tuned to run smoothly on Android 8 hardware.</p>
+      <div class="row">
+        <a class="btn" href="https://github.com/introvert47/lumo/releases" target="_blank" rel="noopener" style="background:var(--t)"><svg class="ico"><use href="#i-dl"/></svg>Download APK</a>
+        <a class="btn out" href="https://github.com/introvert47/lumo" target="_blank" rel="noopener" style="color:var(--t)"><svg class="ico"><use href="#i-gh"/></svg>Source</a>
+      </div>
 
-    <div class="project live">
-      <div class="bar"></div>
-      <div>
-        <div class="project-head">
-          <h3>T.A.R.S.</h3>
-          <a href="https://tarz01.vercel.app/" target="_blank" rel="noopener" class="project-link">Try it</a>
-        </div>
-        <p>An Interstellar-themed assistant that runs fully offline on a local model or switches to Gemini for more power. Talks back with text-to-speech, and ships as a real Android app.</p>
-        <div class="stack mono"><span>HTML/CSS/JS</span><span>Gemini API</span><span>Capacitor</span></div>
+      <div class="stats">
+        <div class="stat"><strong>7</strong><span>Theme styles</span></div>
+        <div class="stat"><strong>8</strong><span>Curated colour presets</span></div>
+        <div class="stat"><strong>4</strong><span>Adaptive icon shapes</span></div>
+        <div class="stat"><strong>3</strong><span>Modes: light, dark, AMOLED</span></div>
       </div>
-    </div>
 
-    <div class="project live">
-      <div class="bar"></div>
-      <div>
-        <div class="project-head">
-          <h3>Hand Gesture Particle Controller</h3>
-          <a href="https://gesture002.vercel.app/" target="_blank" rel="noopener" class="project-link">Try it</a>
+      <div class="demo">
+        <div>
+          <h4>Try a colour</h4>
+          <p>This page uses the same idea as Lumo's engine: one seed colour sets the whole palette.</p>
+          <div class="swatches" id="swatches" role="group" aria-label="Seed colour"></div>
         </div>
-        <p>Point your webcam at your hand and push particles around on screen in real time — no mouse, no controller. Built with OpenCV and MediaPipe's hand-tracking model.</p>
-        <div class="stack mono"><span>Python</span><span>OpenCV</span><span>MediaPipe</span></div>
+        <div>
+          <h4>Icon shapes</h4>
+          <p>Circle, squircle, rounded square and teardrop apply to every app and folder.</p>
+          <div class="shapes" aria-hidden="true"><div class="shape">●</div><div class="shape">●</div><div class="shape">●</div><div class="shape">●</div></div>
+        </div>
       </div>
+
+      <div class="cols two">
+        <div class="col"><h4>Colour and themes</h4><ul>
+          <li>Wallpaper-derived themes, 8 presets and a custom HSV picker</li>
+          <li>Tonal Spot, Vibrant, Expressive, Neutral, Monochrome, Rainbow, Fruit Salad</li>
+          <li>Live switching across home, search pill, drawer, folders, popups and settings</li></ul></div>
+        <div class="col"><h4>Settings and motion</h4><ul>
+          <li>Edge-to-edge settings with a live home preview card</li>
+          <li>Icon packs, dock and search toggles, animation speed control</li>
+          <li>Spring press feedback, emphasized decelerate transitions, low-overdraw rendering</li></ul></div>
+      </div>
+      <p class="note">Early release. The Google feed page isn't available, and Lumo's own widgets are planned for the next version. Based on Rootless Pixel Launcher by Amir Zaidi and AOSP Launcher3, with colour generation from Google Material Color Utilities. Apache 2.0. Not affiliated with Google.</p>
+    </article>
+
+    <p class="eyebrow" style="margin-top:72px">More builds</p>
+    <h2 style="font-size:clamp(1.6rem,4vw,2.4rem)">Smaller projects</h2>
+    <div class="grid">
+      <article class="card rv"><h3>Optimus</h3>
+        <p>A personal AI companion built to sound decisive instead of like a typical chatbot. It speaks with a real voice through Fish Audio, remembers context across sessions, and messages first the moment you open it.</p>
+        <div class="foot"><div class="chips"><span class="chip">Workers</span><span class="chip">D1</span><span class="chip">Fish Audio</span></div><span class="priv">Private build</span></div></article>
+      <article class="card rv"><h3>Resonance Lab</h3>
+        <p>An interactive frequency and binaural-beat synthesizer: a live oscilloscope, a theremin you play with your cursor, brainwave-targeted binaural tones from delta to gamma, solfeggio presets and layered ambient textures.</p>
+        <div class="foot"><div class="chips"><span class="chip">Web Audio</span><span class="chip">Canvas</span></div><a class="lnk" href="https://resonance-lab-04.vercel.app/" target="_blank" rel="noopener">Try it</a></div></article>
+      <article class="card rv"><h3>AI Freaks</h3>
+        <p>A quick AI chat you can talk to with your voice. Paste your own Gemini key and go: no account, no backend. Built for a fast answer, not a full product.</p>
+        <div class="foot"><div class="chips"><span class="chip">Gemini</span><span class="chip">Web Speech</span></div><a class="lnk" href="https://ai-freaks.vercel.app/" target="_blank" rel="noopener">Try it</a></div></article>
+      <article class="card rv"><h3>Nexus Optimizer</h3>
+        <p>A Windows cleanup tool with a built-in AI assistant that explains what each tweak does before you run it. Packaged into one .exe with PyInstaller, no Python install needed.</p>
+        <div class="foot"><div class="chips"><span class="chip">Python</span><span class="chip">Gemini</span><span class="chip">PowerShell</span></div><a class="lnk" href="https://github.com/introvert47/nexus_optimizer" target="_blank" rel="noopener">Repo</a></div></article>
+      <article class="card rv"><h3>T.A.R.S.</h3>
+        <p>An Interstellar-themed assistant that runs fully offline on a local model or switches to Gemini for more power. Talks back with text-to-speech and ships as a real Android app.</p>
+        <div class="foot"><div class="chips"><span class="chip">JS</span><span class="chip">Gemini</span><span class="chip">Capacitor</span></div><a class="lnk" href="https://tarz01.vercel.app/" target="_blank" rel="noopener">Try it</a></div></article>
+      <article class="card rv"><h3>Gesture Particles</h3>
+        <p>Point your webcam at your hand and push particles around the screen in real time, no mouse or controller. Built on OpenCV and MediaPipe hand tracking.</p>
+        <div class="foot"><div class="chips"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">MediaPipe</span></div><a class="lnk" href="https://gesture002.vercel.app/" target="_blank" rel="noopener">Try it</a></div></article>
     </div>
   </section>
 
   <section id="skills">
-    <h2 class="label">Skills &amp; tools</h2>
-    <div class="skills-flow mono">
-      <span>Python</span><span>JavaScript</span><span>HTML/CSS</span><span>LLM fine-tuning</span>
-      <span>Gemini API</span><span>Cloudflare Workers</span><span>Cloudflare D1</span><span>Firebase</span>
-      <span>Vercel</span><span>GitHub</span><span>PyInstaller</span><span>PowerShell</span>
-      <span>Capacitor</span><span>Termux / Linux</span>
+    <p class="eyebrow">Skills and tools</p>
+    <h2>What I work with</h2>
+    <div class="chips-big rv">
+      <span>Python</span><span>JavaScript</span><span>HTML/CSS</span><span>LLM fine-tuning</span><span>Gemini API</span>
+      <span>Cloudflare Workers</span><span>Cloudflare D1</span><span>Firebase</span><span>Vercel</span><span>GitHub</span>
+      <span>PyInstaller</span><span>PowerShell</span><span>Capacitor</span><span>Termux / Linux</span>
     </div>
   </section>
 
-  <section id="contact" class="about">
-    <h2 class="label">About</h2>
-    <p>I started by copying code from YouTube tutorials around when ChatGPT launched, then kept pulling things apart until I understood them well enough to write my own. No bootcamp, no CS classes yet — just a lot of broken builds and late nights fixing them, including picking up LLM fine-tuning along the way.</p>
-    <p>I'd rather ship something useful than something that only looks good in a demo: a tool that actually speeds up a slow laptop, an assistant that remembers what you told it last week, a chatbot people come back to daily. If it doesn't hold up outside the pitch, it's not finished.</p>
-    <div class="contact-list">
-      <button type="button" class="contact-row" id="openContactBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>Email<span class="row-cta">Message me</span></button>
-      <a class="contact-row" href="https://github.com/introvert47" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub</a>
-      <a class="contact-row" href="https://www.linkedin.com/in/hamza-nasir-601644402/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 0 0 4.96 2.48 2.48 0 0 0 0-4.96ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.86 0-2.15 1.45-2.15 2.96V21h-4V9Z"/></svg>LinkedIn</a>
-      <button type="button" class="contact-row js-copy-discord" id="copyDiscordBtn"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.26a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.26.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.04-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6.01-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg>Discord · introvert_49<span class="row-cta" id="discordText">Copy</span></button>
+  <section id="contact">
+    <p class="eyebrow">About</p>
+    <h2>Started with copy and paste</h2>
+    <div class="about">
+      <div class="rv">
+        <p>I started by copying code from YouTube tutorials around when ChatGPT launched, then kept pulling things apart until I understood them well enough to write my own. No bootcamp, no CS classes yet, just a lot of broken builds and late nights fixing them, including picking up LLM fine-tuning along the way.</p>
+        <p>I'd rather ship something useful than something that only looks good in a demo: a tool that actually speeds up a slow laptop, an assistant that remembers what you told it last week, a chatbot people come back to daily. If it doesn't hold up outside the pitch, it's not finished.</p>
+      </div>
+      <div class="clist rv">
+        <button type="button" class="crow" id="openContact"><svg class="ico"><use href="#i-ml"/></svg>Email<small>Message me</small></button>
+        <a class="crow" href="https://github.com/introvert47" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg>GitHub<small>introvert47</small></a>
+        <a class="crow" href="https://www.linkedin.com/in/hamza-nasir-601644402/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-in"/></svg>LinkedIn<small>Hamza Nasir</small></a>
+        <button type="button" class="crow" id="copyDiscord"><svg class="ico"><use href="#i-dc"/></svg>Discord<small id="dcText">introvert_49 · Copy</small></button>
+      </div>
     </div>
-    <div class="sr-only" aria-live="polite" id="liveStatus"></div>
   </section>
-
+</div>
 </main>
 
-<footer>
-  <div class="wrap footer-inner mono"><span>© Hamza Nasir</span><span>Faisalabad</span></div>
-</footer>
+<footer><div class="wrap"><span>© Hamza Nasir</span><span>Faisalabad</span></div></footer>
+<div class="sr" aria-live="polite" id="live"></div>
 
-<dialog id="contactDrawer" class="drawer" aria-labelledby="drawerTitle">
-  <div class="drawer-head">
-    <h2 id="drawerTitle" class="serif" style="font-size:18px;font-weight:500;margin:0">Send a message</h2>
-    <button type="button" id="closeContactBtn" class="drawer-close" aria-label="Close">&times;</button>
-  </div>
-  <p class="drawer-sub mono">Opens your email app, addressed to hn3156259@gmail.com</p>
-  <form id="contactForm">
-    <label class="mono">Name<input type="text" id="cName" required autocomplete="name" placeholder="Your name"></label>
-    <label class="mono">Email<input type="email" id="cEmail" required autocomplete="email" placeholder="your@email.com"></label>
-    <label class="mono">Message<textarea id="cMessage" rows="5" required placeholder="Hey Hamza..."></textarea></label>
-    <button type="submit" class="lnk primary" style="width:100%;justify-content:center">Send email</button>
-    <p class="drawer-note mono" id="drawerFeedback" aria-live="polite">No mail app configured? <button type="button" class="drawer-copy" id="copyEmailBtn">Copy hn3156259@gmail.com</button></p>
+<dialog id="dlg" aria-labelledby="dt">
+  <h3 id="dt">Send a message</h3>
+  <p class="sub2">Opens your email app, addressed to hn3156259@gmail.com</p>
+  <form id="form">
+    <label class="field">Name<input id="cn" required autocomplete="name" placeholder="Your name"></label>
+    <label class="field">Email<input id="ce" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <label class="field">Message<textarea id="cm" rows="4" required placeholder="Hey Hamza..."></textarea></label>
+    <div class="dact"><button type="button" class="btn tonal" id="closeDlg">Cancel</button><button type="submit" class="btn">Send email</button></div>
+    <p class="fb" id="fb">No mail app configured? <button type="button" id="copyMail">Copy hn3156259@gmail.com</button></p>
   </form>
 </dialog>
 
 <script>
 (function(){
-  const c=document.getElementById('wave'),ctx=c.getContext('2d');
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function size(){const r=c.getBoundingClientRect();c.width=r.width*dpr;c.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-  size();window.addEventListener('resize',size);
-  let progress=0;
-  function points(w,h,t){
-    const pts=[];const n=140;
-    for(let i=0;i<=n;i++){
-      const x=i/n;
-      const y=0.5+ (Math.sin(x*14+t*1.1)*0.18 + Math.sin(x*5-t*0.6)*0.12) * Math.min(1,(x*3)) * Math.min(1,((1-x)*6+0.3));
-      pts.push([x*w,y*h]);
-    }
-    return pts;
-  }
-  function draw(){
-    const r=c.getBoundingClientRect(),w=r.width,h=r.height;
-    const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-    ctx.clearRect(0,0,w,h);
-    if(progress<1 && !reduce) progress+=0.012;
-    const t=performance.now()/1000;
-    const pts=points(w,h,t*(reduce?0:1));
-    const visible=Math.max(2,Math.floor(pts.length*Math.min(1,progress)));
-    ctx.beginPath();
-    for(let i=0;i<visible;i++){const [x,y]=pts[i]; i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
-    ctx.strokeStyle=accent;ctx.lineWidth=1.8;ctx.lineJoin='round';ctx.stroke();
-    if(!reduce || progress<1) requestAnimationFrame(draw);
-  }
-  draw();
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(reduce) draw()});
+  var $=function(s){return document.querySelector(s)};
+  function copy(t,ok){
+    if(navigator.clipboard&&isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){fb(t,ok)})}else fb(t,ok)}
+  function fb(t,ok){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
+    try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+
+  /* seed swatches */
+  var seeds=[[262,'Violet'],[231,'Indigo'],[165,'Teal'],[12,'Coral'],[330,'Rose'],[90,'Olive']],box=$('#swatches');
+  seeds.forEach(function(s){
+    var b=document.createElement('button');b.type='button';b.className='sw';b.setAttribute('aria-label',s[1]);
+    b.setAttribute('aria-pressed',s[0]===SEED);b.style.background='hsl('+s[0]+' 55% 48%)';
+    b.onclick=function(){SEED=s[0];apply();box.querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      $('#live').textContent=s[1]+' palette applied'};
+    box.appendChild(b)});
+
+  /* light/dark/auto */
+  var modes=['auto','light','dark'];
+  $('#modeBtn').onclick=function(){MODE=modes[(modes.indexOf(MODE)+1)%3];apply();$('#live').textContent='Colour mode: '+MODE};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply);
+
+  /* reveal + nav state */
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(n){var v=n.textContent.trim();if(!/^\d+$/.test(v)||calm)return;var to=+v,t0=performance.now();
+    (function f(t){var k=Math.min(1,(t-t0)/800);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+  document.querySelectorAll('.chips-big').forEach(function(c){c.classList.remove('rv')});
+  ['.stats','.cols','.flow','.stackrow','.chips-big'].forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(box){
+      Array.prototype.forEach.call(box.children,function(ch,i){ch.classList.add('rv');ch.style.transitionDelay=Math.min(i,9)*70+'ms'})})});
+  document.querySelectorAll('.grid .card').forEach(function(c,i){c.style.transitionDelay=(i%3)*90+'ms'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);
+    setTimeout(function(){t.style.transitionDelay=''},1500);
+    var n=t.matches('.stat')&&t.querySelector('strong');if(n)count(n)}})},{threshold:.08});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  /* scroll progress (rAF, passive) */
+  var pr=$('#prog'),tick=false;
+  function upd(){tick=false;var h=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+
+  /* pause hero morph when offscreen */
+  var bw=$('.blob-wrap');
+  new IntersectionObserver(function(es){bw.classList.toggle('paused',!es[0].isIntersecting)}).observe(bw);
+  var links=document.querySelectorAll('.nav a[href^="#"]');
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+    links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  ['top','projects','skills','contact'].forEach(function(id){so.observe(document.getElementById(id))});
+
+  /* contact */
+  var d=$('#dlg'),last;
+  $('#openContact').onclick=function(){last=document.activeElement;d.showModal();$('#cn').focus()};
+  $('#closeDlg').onclick=function(){d.close()};
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  d.addEventListener('close',function(){last&&last.focus&&last.focus()});
+  function bindMail(){var b=$('#copyMail');b&&b.addEventListener('click',function(){copy('hn3156259@gmail.com',function(){b.textContent='Copied!'})})}
+  bindMail();
+  $('#form').addEventListener('submit',function(e){
+    e.preventDefault();var n=$('#cn').value.trim(),m=$('#ce').value.trim(),t=$('#cm').value.trim();
+    location.href='mailto:hn3156259@gmail.com?subject='+encodeURIComponent('Portfolio contact from '+n)+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+m+'\n\n'+t);
+    $('#fb').innerHTML='Opening your email app. Nothing opened? <button type="button" id="copyMail">Copy hn3156259@gmail.com</button>';bindMail()});
+  $('#copyDiscord').onclick=function(){copy('introvert_49',function(){
+    var t=$('#dcText');t.textContent='Copied!';$('#live').textContent='Discord handle copied';setTimeout(function(){t.textContent='introvert_49 · Copy'},1800)})};
 })();
-
-const drawer=document.getElementById('contactDrawer');
-const openBtn=document.getElementById('openContactBtn'), closeBtn=document.getElementById('closeContactBtn');
-let lastFocused=null;
-function openDrawer(){
-  lastFocused=document.activeElement;
-  drawer.showModal();
-  const firstInput=document.getElementById('cName');
-  if(firstInput) firstInput.focus();
-}
-function closeDrawer(){
-  drawer.close();
-}
-drawer.addEventListener('close',()=>{
-  if(lastFocused && typeof lastFocused.focus==='function') lastFocused.focus();
-});
-drawer.addEventListener('click',(e)=>{
-  if(e.target===drawer) closeDrawer();
-});
-openBtn && openBtn.addEventListener('click',openDrawer);
-closeBtn && closeBtn.addEventListener('click',closeDrawer);
-
-const cForm=document.getElementById('contactForm');
-const drawerFeedback=document.getElementById('drawerFeedback');
-cForm && cForm.addEventListener('submit',function(e){
-  e.preventDefault();
-  const name=document.getElementById('cName').value.trim();
-  const email=document.getElementById('cEmail').value.trim();
-  const message=document.getElementById('cMessage').value.trim();
-  const subject=encodeURIComponent('Portfolio contact from '+name);
-  const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);
-  window.location.href='mailto:hn3156259@gmail.com?subject='+subject+'&body='+body;
-  if(drawerFeedback){
-    drawerFeedback.innerHTML='Opening your email app. Nothing opened? <button type="button" class="drawer-copy" id="copyEmailBtn">Copy hn3156259@gmail.com</button>';
-    bindCopyEmail();
-  }
-});
-
-function copyText(text,onDone){
-  if(navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(text).then(onDone).catch(()=>fallbackCopy(text,onDone));
-  }else{
-    fallbackCopy(text,onDone);
-  }
-}
-function fallbackCopy(text,onDone){
-  const ta=document.createElement('textarea');
-  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
-  document.body.appendChild(ta);ta.select();
-  try{document.execCommand('copy');onDone();}catch(e){}
-  document.body.removeChild(ta);
-}
-function bindCopyEmail(){
-  const btn=document.getElementById('copyEmailBtn');
-  btn && btn.addEventListener('click',()=>{
-    copyText('hn3156259@gmail.com',()=>{btn.textContent='Copied!'});
-  });
-}
-bindCopyEmail();
-
-const liveStatus=document.getElementById('liveStatus');
-document.querySelectorAll('.js-copy-discord').forEach((btn)=>{
-  btn.addEventListener('click',()=>{
-    copyText('introvert_49',()=>{
-      const heroLbl=btn.querySelector('.js-discord-label');
-      const rowCta=document.getElementById('discordText');
-      if(heroLbl){heroLbl.textContent='Copied!';setTimeout(()=>heroLbl.textContent='introvert_49',1800)}
-      if(rowCta && btn.id==='copyDiscordBtn'){rowCta.textContent='Copied!';setTimeout(()=>rowCta.textContent='Copy',1800)}
-      if(liveStatus) liveStatus.textContent='Discord handle introvert_49 copied to clipboard.';
-    });
-  });
-});
 </script>
 </body>
 </html>
