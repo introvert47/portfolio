@@ -6,6 +6,11 @@
 <title>Hamza Nasir | Developer</title>
 <meta name="description" content="Self-taught developer from Faisalabad. Ori, an AI companion, and Lumo, a Material You launcher for Android.">
 <meta name="theme-color" content="#fbf8ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%236a3fc4'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='900' text-anchor='middle' fill='white' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hamza Nasir | Developer">
+<meta property="og:description" content="Self-taught developer from Faisalabad. Ori, an AI companion, and Lumo, a Material You launcher for Android.">
+<meta name="twitter:card" content="summary">
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -199,6 +204,15 @@ dialog form{display:grid;gap:14px}
 .fb{font-size:13px;color:var(--on-sv);margin:4px 0 0}
 .fb button{background:none;border:0;color:var(--p);text-decoration:underline;cursor:pointer;padding:0}
 
+[hidden]{display:none!important}
+.flow .n.k small{color:inherit;opacity:.85}
+.lnk{min-height:44px;display:inline-flex;align-items:center}
+.priv{min-height:44px;display:inline-flex;align-items:center}
+.newcol{margin-bottom:12px}
+.newcol h4{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.newcol h4 small{font-size:12.5px;font-weight:500;color:var(--on-sv)}
+.newcol li::before{border-radius:50%}
+
 /* phone */
 @media(max-width:640px){
   html{scroll-padding-top:16px}
@@ -226,6 +240,9 @@ dialog form{display:grid;gap:14px}
   .stat strong{font-size:1.9rem}
   .col{padding:20px;border-radius:26px}
   .flow .a{display:none}
+  .cols,.cols.two{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -18px 24px;padding:0 18px 4px;scroll-padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .cols::-webkit-scrollbar{display:none}
+  .cols>.col{flex:0 0 84%;scroll-snap-align:start}
   .flow .n{padding:8px 12px;font-size:12.5px;flex:1 1 calc(50% - 8px)}
   .demo{padding:20px;border-radius:28px}
   .sw{width:44px;height:44px}
@@ -313,7 +330,7 @@ apply();
         <span class="chip t">Open to work</span>
       </div>
       <h1>Hamza<br><em>Nasir</em></h1>
-      <p class="lead">Self-taught developer. I build small, working things: an AI companion that actually talks back, a chatbot a few dozen people use daily, a Windows cleanup tool, a camera that turns your hand into a controller. Mostly Python and JavaScript, no framework I don't need.</p>
+      <p class="lead">I'm Hamza, a self-taught developer in Faisalabad. My two main projects are Ori, an AI companion for web and Android that remembers you and can message first, and Lumo, a Material You launcher for Android. I also build chatbots, a Windows cleanup tool and a webcam hand-tracking toy, mostly in Python and JavaScript.</p>
       <div class="row">
         <a class="btn lg" href="#projects">See my work <svg class="ico"><use href="#i-ar"/></svg></a>
         <a class="btn lg tonal" href="mailto:hn3156259@gmail.com"><svg class="ico"><use href="#i-ml"/></svg>Email me</a>
@@ -362,6 +379,8 @@ apply();
           <li>Stops after three ignored messages; opt-in only</li></ul></div>
       </div>
 
+      <div class="col newcol" id="oriNew" hidden><h4>What's new</h4><ul></ul></div>
+
       <p class="sub">How it works</p>
       <div class="flow" role="img" aria-label="Web and Android clients call a Cloudflare Worker, which uses D1, a Durable Object, Groq, Gemini and Firebase Cloud Messaging">
         <span class="n">Web<small>one index.html</small></span><span class="a">+</span>
@@ -374,10 +393,6 @@ apply();
         <span class="n">FCM<small>push</small></span>
       </div>
       <p class="note">Several API keys per provider rotate automatically, so free-tier limits don't take it down. Every send carries a request id, so a retry after a dropped connection never answers twice. Guests get 10 messages and no server-side history; deleting an account removes everything stored with it. No ads, no tracking scripts.</p>
-      <div class="stackrow">
-        <span class="chip">Groq</span><span class="chip">Gemini</span><span class="chip">Cloudflare Workers</span><span class="chip">Cloudflare D1</span>
-        <span class="chip">Durable Objects</span><span class="chip">Firebase Auth</span><span class="chip">Capacitor</span><span class="chip">Vercel</span>
-      </div>
       <p class="note">Status: feature-complete and in maintenance mode.</p>
     </article>
 
@@ -386,11 +401,11 @@ apply();
       <div class="fhead">
         <div class="fmark" aria-hidden="true">L</div>
         <h3>Lumo</h3>
-        <span class="chip o" id="lumoTag">v0.1.0</span><span class="chip o">Android 8.0+</span>
+        <span class="chip o" id="lumoTag">v0.3.1</span><span class="chip o">Android 8.0+</span>
       </div>
       <p class="tag">A lightweight, Pixel-style Material You launcher. It pulls its colours from your wallpaper, themes the home screen, drawer, folders and settings together, and is tuned to run smoothly on Android 8 hardware.</p>
       <div class="row">
-        <a class="btn" href="https://github.com/introvert47/lumo/releases" target="_blank" rel="noopener" id="lumoApk" style="background:var(--t)"><svg class="ico"><use href="#i-dl"/></svg><span>Download APK</span></a>
+        <a class="btn" href="https://github.com/introvert47/lumo/releases/latest" target="_blank" rel="noopener" id="lumoApk" style="background:var(--t)"><svg class="ico"><use href="#i-dl"/></svg><span>Download APK</span></a>
         <a class="btn out" href="https://github.com/introvert47/lumo" target="_blank" rel="noopener" style="color:var(--t)"><svg class="ico"><use href="#i-gh"/></svg>Source</a>
       </div>
 
@@ -414,6 +429,8 @@ apply();
         </div>
       </div>
 
+      <div class="col newcol" id="lumoNew" hidden><h4>What's new</h4><ul></ul></div>
+
       <div class="cols two">
         <div class="col"><h4>Colour and themes</h4><ul>
           <li>Wallpaper-derived themes, 8 presets and a custom HSV picker</li>
@@ -424,7 +441,7 @@ apply();
           <li>Icon packs, dock and search toggles, animation speed control</li>
           <li>Spring press feedback, emphasized decelerate transitions, low-overdraw rendering</li></ul></div>
       </div>
-      <p class="note">Early release. The Google feed page isn't available, and Lumo's own widgets are planned for the next version. Based on Rootless Pixel Launcher by Amir Zaidi and AOSP Launcher3, with colour generation from Google Material Color Utilities. Apache 2.0. Not affiliated with Google.</p>
+      <p class="note">Open source under Apache 2.0. Based on Rootless Pixel Launcher by Amir Zaidi and AOSP Launcher3, with colour generation from Google Material Color Utilities. Not affiliated with Google.</p>
     </article>
 
     <p class="eyebrow" style="margin-top:72px">More builds</p>
@@ -448,6 +465,9 @@ apply();
       <article class="card rv"><h3>Gesture Particles</h3>
         <p>Point your webcam at your hand and push particles around the screen in real time, no mouse or controller. Built on OpenCV and MediaPipe hand tracking.</p>
         <div class="foot"><div class="chips"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">MediaPipe</span></div><a class="lnk" href="https://gesture002.vercel.app/" target="_blank" rel="noopener">Try it</a></div></article>
+      <article class="card rv"><h3>Jinnah Science Academy</h3>
+        <p>A website for a tutoring academy in Faisalabad teaching Classes 1 to 12. It covers the teachers, results and facilities, and links straight to WhatsApp, phone, email and Google Maps. Built for the academy as client work.</p>
+        <div class="foot"><div class="chips"><span class="chip">Client work</span><span class="chip">Mobile-first</span><span class="chip">Vercel</span></div><a class="lnk" href="https://jinnah-science-academy.vercel.app/" target="_blank" rel="noopener">Visit</a></div></article>
     </div>
   </section>
 
@@ -466,8 +486,9 @@ apply();
     <h2>Started with copy and paste</h2>
     <div class="about">
       <div class="rv">
-        <p>I started by copying code from YouTube tutorials around when ChatGPT launched, then kept pulling things apart until I understood them well enough to write my own. No bootcamp, no CS classes yet, just a lot of broken builds and late nights fixing them, including picking up LLM fine-tuning along the way.</p>
-        <p>I'd rather ship something useful than something that only looks good in a demo: a tool that actually speeds up a slow laptop, an assistant that remembers what you told it last week, a chatbot people come back to daily. If it doesn't hold up outside the pitch, it's not finished.</p>
+        <p>I taught myself to code, starting with YouTube tutorials around the time ChatGPT launched. I kept taking things apart until I could write them myself, and I still work that way. Most of my projects went through several rewrites before I called them done, and Ori is finished at 1.4 because I decided it was.</p>
+        <p>I like single-file HTML and vanilla JS when that's enough, Cloudflare Workers or Supabase when I need a backend, and Python for Windows tools and automation. Ori is a web and Android app on Workers and D1 that rotates API keys across Groq and Gemini to stay inside free-tier limits. Lumo is an open-source launcher forked from Launcher3 with its own settings app, tuned for Android 8 hardware.</p>
+        <p>I've also built a bilingual, mobile-first website for <a href="https://jinnah-science-academy.vercel.app/" target="_blank" rel="noopener" style="color:var(--p);font-weight:600">Jinnah Science Academy</a>. Before anything I build goes live I check the password-reset rate limits, the privacy page and whether any keys are exposed in the frontend. I'm open to work, so email me.</p>
       </div>
       <div class="clist rv">
         <button type="button" class="crow" id="openContact"><svg class="ico"><use href="#i-ml"/></svg>Email<small>Message me</small></button>
@@ -523,6 +544,7 @@ apply();
     (function f(t){var k=Math.min(1,(t-t0)/800);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
   document.querySelectorAll('.chips-big').forEach(function(c){c.classList.remove('rv')});
   ['.stats','.cols','.flow','.stackrow','.chips-big'].forEach(function(sel){
+    if(sel==='.cols'&&innerWidth<=640)return;
     document.querySelectorAll(sel).forEach(function(box){
       Array.prototype.forEach.call(box.children,function(ch,i){ch.classList.add('rv');ch.style.transitionDelay=Math.min(i,9)*70+'ms'})})});
   document.querySelectorAll('.grid .card').forEach(function(c,i){c.style.transitionDelay=(i%3)*90+'ms'});
@@ -543,8 +565,22 @@ apply();
       if(!r||!r.tag_name)return;
       try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),d:r}))}catch(e){}
       cb(r)}).catch(function(){})}
-  function wire(repo,tagId,apkId,verId){
+  function notes(r,id){
+    var box=$('#'+id);if(!box||!r.body)return;
+    var b=r.body,m=b.search(/\n#\s+\S/);if(m>0)b=b.slice(0,m);
+    var items=[];b.split(/\r?\n/).forEach(function(l){var x=l.match(/^\s*[-*]\s+(.+)/);if(!x)return;
+      var t=x[1].replace(/\*\*|`/g,'').trim(),f=t.match(/^.*?[.!?](?:\s|$)/);t=(f?f[0]:t).trim();
+      if(t.length>130)t=t.slice(0,127).replace(/\s+\S*$/,'')+'\u2026';items.push(t)});
+    if(!items.length)return;
+    var h=box.querySelector('h4'),d=r.published_at?new Date(r.published_at):null;
+    h.textContent="What's new in "+r.tag_name;
+    if(d&&!isNaN(d)){var sm=document.createElement('small');sm.textContent=d.toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'});h.appendChild(sm)}
+    var ul=box.querySelector('ul');ul.textContent='';
+    items.slice(0,5).forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+    box.hidden=false}
+  function wire(repo,tagId,apkId,verId,newId){
     rel(repo,function(r){
+      notes(r,newId);
       var tag=r.tag_name,t=$('#'+tagId),v=verId&&$('#'+verId),b=$('#'+apkId);
       if(t)t.textContent=tag;
       if(v)v.textContent=tag.replace(/^v/i,'');
@@ -554,8 +590,8 @@ apply();
       if(a){b.href=a.browser_download_url;b.removeAttribute('target');b.title=a.name+' ('+tag+')';
         if(l&&a.size)l.textContent=l.textContent.split(' \u00b7 ')[0]+' \u00b7 '+(a.size/1048576).toFixed(1)+' MB'}
       else b.href=r.html_url||b.href})}
-  wire('introvert47/ori','oriTag','oriApk','oriVer');
-  wire('introvert47/lumo','lumoTag','lumoApk');
+  wire('introvert47/ori','oriTag','oriApk','oriVer','oriNew');
+  wire('introvert47/lumo','lumoTag','lumoApk',null,'lumoNew');
 
   /* scroll progress (rAF, passive) */
   var pr=$('#prog'),tick=false;
@@ -567,7 +603,7 @@ apply();
   new IntersectionObserver(function(es){bw.classList.toggle('paused',!es[0].isIntersecting)}).observe(bw);
   var links=document.querySelectorAll('.nav a[href^="#"]');
   var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
-    links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    links.forEach(function(l){var on=l.getAttribute('href')==='#'+e.target.id;l.classList.toggle('on',on);if(on)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')})}})},{rootMargin:'-45% 0px -50% 0px'});
   ['top','projects','skills','contact'].forEach(function(id){so.observe(document.getElementById(id))});
 
   /* contact */
