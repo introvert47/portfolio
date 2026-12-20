@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hamza Nasir | Developer</title>
 <meta name="description" content="Self-taught developer from Faisalabad. Ori, an AI companion, and Lumo, a Material You launcher for Android.">
+<meta name="theme-color" content="#fbf8ff">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -270,6 +272,7 @@ function scheme(h,d){
     'c-lo':c(h,34,96),c:c(h,30,94),'c-hi':c(h,28,91)};
   for(var k in v)r.setProperty('--'+k,v[k]);
   r.colorScheme=d?'dark':'light';
+  var m=document.querySelector('meta[name=theme-color]');if(m)m.content=r.getPropertyValue('--bg');
 }
 function apply(){var d=MODE==='dark'||(MODE==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);scheme(SEED,d)}
 apply();
@@ -328,17 +331,17 @@ apply();
       <div class="fhead">
         <div class="fmark" aria-hidden="true">O</div>
         <h3>Ori</h3>
-        <span class="chip o">v1.4</span><span class="chip o">Web + Android</span>
+        <span class="chip o" id="oriTag">v1.4</span><span class="chip o">Web + Android</span>
       </div>
       <p class="tag">An AI friend that remembers you, adapts to you, and can write first. It streams replies, understands photos and files, and on Android it can message you to pick up a chat you left unfinished.</p>
       <div class="row">
         <a class="btn" href="https://ori-002.vercel.app/" target="_blank" rel="noopener">Open Ori <svg class="ico"><use href="#i-ar"/></svg></a>
-        <a class="btn tonal" href="https://github.com/introvert47/ori/releases/latest" target="_blank" rel="noopener"><svg class="ico"><use href="#i-dl"/></svg>Android app</a>
+        <a class="btn tonal" id="oriApk" href="https://github.com/introvert47/ori/releases/latest" target="_blank" rel="noopener"><svg class="ico"><use href="#i-dl"/></svg><span>Android app</span></a>
         <a class="btn out" href="https://github.com/introvert47/ori" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg>Source</a>
       </div>
 
       <div class="stats">
-        <div class="stat"><strong>1.4</strong><span>Current release</span></div>
+        <div class="stat"><strong id="oriVer">1.4</strong><span>Current release</span></div>
         <div class="stat"><strong>40</strong><span>Messages per 5 hours, signed in</span></div>
         <div class="stat"><strong>18 MB</strong><span>Per message for photos and files</span></div>
         <div class="stat"><strong>09–21</strong><span>Hours when Ori may write first</span></div>
@@ -383,11 +386,11 @@ apply();
       <div class="fhead">
         <div class="fmark" aria-hidden="true">L</div>
         <h3>Lumo</h3>
-        <span class="chip o">v0.1.0</span><span class="chip o">Android 8.0+</span>
+        <span class="chip o" id="lumoTag">v0.1.0</span><span class="chip o">Android 8.0+</span>
       </div>
       <p class="tag">A lightweight, Pixel-style Material You launcher. It pulls its colours from your wallpaper, themes the home screen, drawer, folders and settings together, and is tuned to run smoothly on Android 8 hardware.</p>
       <div class="row">
-        <a class="btn" href="https://github.com/introvert47/lumo/releases" target="_blank" rel="noopener" style="background:var(--t)"><svg class="ico"><use href="#i-dl"/></svg>Download APK</a>
+        <a class="btn" href="https://github.com/introvert47/lumo/releases" target="_blank" rel="noopener" id="lumoApk" style="background:var(--t)"><svg class="ico"><use href="#i-dl"/></svg><span>Download APK</span></a>
         <a class="btn out" href="https://github.com/introvert47/lumo" target="_blank" rel="noopener" style="color:var(--t)"><svg class="ico"><use href="#i-gh"/></svg>Source</a>
       </div>
 
@@ -511,7 +514,7 @@ apply();
 
   /* light/dark/auto */
   var modes=['auto','light','dark'];
-  $('#modeBtn').onclick=function(){MODE=modes[(modes.indexOf(MODE)+1)%3];apply();$('#live').textContent='Colour mode: '+MODE};
+  $('#modeBtn').onclick=function(){MODE=modes[(modes.indexOf(MODE)+1)%3];apply();$('#modeBtn').setAttribute('aria-label','Colour mode: '+MODE+'. Tap to change');$('#live').textContent='Colour mode: '+MODE};
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply);
 
   /* reveal + nav state */
@@ -524,9 +527,35 @@ apply();
       Array.prototype.forEach.call(box.children,function(ch,i){ch.classList.add('rv');ch.style.transitionDelay=Math.min(i,9)*70+'ms'})})});
   document.querySelectorAll('.grid .card').forEach(function(c,i){c.style.transitionDelay=(i%3)*90+'ms'});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);
-    setTimeout(function(){t.style.transitionDelay=''},1500);
+    setTimeout(function(){t.classList.remove('rv','in');t.style.transitionDelay=''},1400);
     var n=t.matches('.stat')&&t.querySelector('strong');if(n)count(n)}})},{threshold:.08});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  /* latest release: tag, version and APK link from GitHub */
+  function rel(repo,cb){
+    var key='rel:'+repo;
+    try{var c=JSON.parse(sessionStorage.getItem(key));if(c&&Date.now()-c.t<9e5)return cb(c.d)}catch(e){}
+    var H={headers:{Accept:'application/vnd.github+json'}},base='https://api.github.com/repos/'+repo+'/releases';
+    fetch(base+'/latest',H).then(function(r){
+      if(r.ok)return r.json();
+      return fetch(base+'?per_page=1',H).then(function(r){return r.ok?r.json():[]}).then(function(a){return a[0]})
+    }).then(function(r){
+      if(!r||!r.tag_name)return;
+      try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),d:r}))}catch(e){}
+      cb(r)}).catch(function(){})}
+  function wire(repo,tagId,apkId,verId){
+    rel(repo,function(r){
+      var tag=r.tag_name,t=$('#'+tagId),v=verId&&$('#'+verId),b=$('#'+apkId);
+      if(t)t.textContent=tag;
+      if(v)v.textContent=tag.replace(/^v/i,'');
+      var a=(r.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)})[0];
+      if(!b)return;
+      var l=b.querySelector('span');
+      if(a){b.href=a.browser_download_url;b.removeAttribute('target');b.title=a.name+' ('+tag+')';
+        if(l&&a.size)l.textContent=l.textContent.split(' \u00b7 ')[0]+' \u00b7 '+(a.size/1048576).toFixed(1)+' MB'}
+      else b.href=r.html_url||b.href})}
+  wire('introvert47/ori','oriTag','oriApk','oriVer');
+  wire('introvert47/lumo','lumoTag','lumoApk');
 
   /* scroll progress (rAF, passive) */
   var pr=$('#prog'),tick=false;
