@@ -12,6 +12,9 @@
 <meta property="og:description" content="Self-taught developer from Faisalabad. Ori, an AI companion, and Lumo, a Material You launcher for Android.">
 <meta name="twitter:card" content="summary">
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<link rel="preconnect" href="https://api.github.com">
+<link rel="preconnect" href="https://raw.githubusercontent.com">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hamza Nasir","jobTitle":"Software developer","sameAs":["https://github.com/introvert47","https://www.linkedin.com/in/hamza-nasir-601644402/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -213,6 +216,20 @@ dialog form{display:grid;gap:14px}
 .newcol h4 small{font-size:12.5px;font-weight:500;color:var(--on-sv)}
 .newcol li::before{border-radius:50%}
 
+.fresh{animation:up .6s var(--emph) both}
+.col code{font-family:'Roboto Mono',monospace;font-size:.88em;background:var(--c);padding:1px 6px;border-radius:6px}
+.col li,.col p,.how li{overflow-wrap:anywhere}
+.cdesc{margin:0;font-size:14.5px;line-height:1.5;color:var(--on-sv)}
+.note a,.col a,.how a,.tag a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.how{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:9px;max-width:60em}
+.how li{font-size:14px;line-height:1.55;position:relative;padding-left:18px}
+.how li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--p);border-radius:50% 50% 50% 20%}
+.lumo .how li::before{background:var(--t)}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px;margin:26px 0 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.shots figure{margin:0;flex:0 0 auto;scroll-snap-align:start}
+.shots img{display:block;height:min(430px,62vh);aspect-ratio:9/19;object-fit:contain;border-radius:26px;background:var(--bg)}
+.shots figcaption{font-size:12.5px;text-align:center;margin-top:8px;opacity:.8}
+
 /* phone */
 @media(max-width:640px){
   html{scroll-padding-top:16px}
@@ -350,21 +367,24 @@ apply();
         <h3>Ori</h3>
         <span class="chip o" id="oriTag">v1.4</span><span class="chip o">Web + Android</span>
       </div>
-      <p class="tag">An AI friend that remembers you, adapts to you, and can write first. It streams replies, understands photos and files, and on Android it can message you to pick up a chat you left unfinished.</p>
+      <p class="tag" id="oriTagline">An AI friend that remembers you, adapts to you, and can write first. It streams replies, understands photos and files, and on Android it can message you to pick up a chat you left unfinished.</p>
+      <p class="note" id="oriIntro2" hidden></p>
       <div class="row">
         <a class="btn" href="https://ori-002.vercel.app/" target="_blank" rel="noopener">Open Ori <svg class="ico"><use href="#i-ar"/></svg></a>
         <a class="btn tonal" id="oriApk" href="https://github.com/introvert47/ori/releases/latest" target="_blank" rel="noopener"><svg class="ico"><use href="#i-dl"/></svg><span>Android app</span></a>
         <a class="btn out" href="https://github.com/introvert47/ori" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg>Source</a>
       </div>
 
-      <div class="stats">
+      <div class="shots" id="oriShots" hidden></div>
+
+      <div class="stats" id="oriStats">
         <div class="stat"><strong id="oriVer">1.4</strong><span>Current release</span></div>
         <div class="stat"><strong>40</strong><span>Messages per 5 hours, signed in</span></div>
         <div class="stat"><strong>18 MB</strong><span>Per message for photos and files</span></div>
         <div class="stat"><strong>09–21</strong><span>Hours when Ori may write first</span></div>
       </div>
 
-      <div class="cols">
+      <div class="cols" id="oriFeat">
         <div class="col"><h4>Chat</h4><ul>
           <li>Streaming replies with safe Markdown, code copy buttons and tables</li>
           <li>Edit a sent message, regenerate, or stop a reply mid-write</li>
@@ -392,7 +412,8 @@ apply();
         <span class="n">Gemini<small>files, fallback</small></span>
         <span class="n">FCM<small>push</small></span>
       </div>
-      <p class="note">Several API keys per provider rotate automatically, so free-tier limits don't take it down. Every send carries a request id, so a retry after a dropped connection never answers twice. Guests get 10 messages and no server-side history; deleting an account removes everything stored with it. No ads, no tracking scripts.</p>
+      <p class="note" id="oriHowNote">Several API keys per provider rotate automatically, so free-tier limits don't take it down. Every send carries a request id, so a retry after a dropped connection never answers twice. Guests get 10 messages and no server-side history; deleting an account removes everything stored with it. No ads, no tracking scripts.</p>
+      <ul class="how" id="oriHow" hidden></ul>
       <p class="note">Status: feature-complete and in maintenance mode.</p>
     </article>
 
@@ -401,19 +422,22 @@ apply();
       <div class="fhead">
         <div class="fmark" aria-hidden="true">L</div>
         <h3>Lumo</h3>
-        <span class="chip o" id="lumoTag">v0.3.1</span><span class="chip o">Android 8.0+</span>
+        <span class="chip o" id="lumoTag">v0.4.0</span><span class="chip o">Android 8.0+</span>
       </div>
-      <p class="tag">A lightweight, Pixel-style Material You launcher. It pulls its colours from your wallpaper, themes the home screen, drawer, folders and settings together, and is tuned to run smoothly on Android 8 hardware.</p>
+      <p class="tag" id="lumoTagline">Lumo is an updated version of Rootless Pixel Launcher by Amir Zaidi, built on the Android Open Source Project's Launcher3. It adds Material You colours, 22 widgets, its own settings screen and a feed page.</p>
+      <p class="note" id="lumoIntro2" hidden></p>
       <div class="row">
         <a class="btn" href="https://github.com/introvert47/lumo/releases/latest" target="_blank" rel="noopener" id="lumoApk" style="background:var(--t)"><svg class="ico"><use href="#i-dl"/></svg><span>Download APK</span></a>
         <a class="btn out" href="https://github.com/introvert47/lumo" target="_blank" rel="noopener" style="color:var(--t)"><svg class="ico"><use href="#i-gh"/></svg>Source</a>
       </div>
 
-      <div class="stats">
+      <div class="shots" id="lumoShots" hidden></div>
+
+      <div class="stats" id="lumoStats">
+        <div class="stat"><strong>22</strong><span>Widgets</span></div>
         <div class="stat"><strong>7</strong><span>Theme styles</span></div>
-        <div class="stat"><strong>8</strong><span>Curated colour presets</span></div>
-        <div class="stat"><strong>4</strong><span>Adaptive icon shapes</span></div>
-        <div class="stat"><strong>3</strong><span>Modes: light, dark, AMOLED</span></div>
+        <div class="stat"><strong>8.0+</strong><span>Android needed</span></div>
+        <div class="stat"><strong>6x6</strong><span>Max home grid</span></div>
       </div>
 
       <div class="demo">
@@ -431,17 +455,20 @@ apply();
 
       <div class="col newcol" id="lumoNew" hidden><h4>What's new</h4><ul></ul></div>
 
-      <div class="cols two">
-        <div class="col"><h4>Colour and themes</h4><ul>
-          <li>Wallpaper-derived themes, 8 presets and a custom HSV picker</li>
-          <li>Tonal Spot, Vibrant, Expressive, Neutral, Monochrome, Rainbow, Fruit Salad</li>
-          <li>Live switching across home, search pill, drawer, folders, popups and settings</li></ul></div>
-        <div class="col"><h4>Settings and motion</h4><ul>
-          <li>Edge-to-edge settings with a live home preview card</li>
-          <li>Icon packs, dock and search toggles, animation speed control</li>
-          <li>Spring press feedback, emphasized decelerate transitions, low-overdraw rendering</li></ul></div>
+      <div class="cols two" id="lumoFeat">
+        <div class="col"><h4>Colour and widgets</h4><ul>
+          <li>Material You colours from your wallpaper, a preset or a colour you pick</li>
+          <li>Seven styles in light, dark and AMOLED black</li>
+          <li>22 widgets in your theme colours, resizable down to one cell</li></ul></div>
+        <div class="col"><h4>Settings and control</h4><ul>
+          <li>Built-in Pixel-style settings and long-press home menu</li>
+          <li>Lumo feed and weather without an account or the Google app</li>
+          <li>Icon packs, icon shapes, drawer columns, backup and restore</li></ul></div>
       </div>
-      <p class="note">Open source under Apache 2.0. Based on Rootless Pixel Launcher by Amir Zaidi and AOSP Launcher3, with colour generation from Google Material Color Utilities. Not affiliated with Google.</p>
+
+      <p class="sub" id="lumoWidgetsH" hidden>Widgets</p>
+      <div class="stackrow" id="lumoWidgets" hidden></div>
+      <p class="note" id="lumoNote">Open source under Apache 2.0. Based on Rootless Pixel Launcher by Amir Zaidi and AOSP Launcher3, with colour generation from Google Material Color Utilities. Not affiliated with Google.</p>
     </article>
 
     <p class="eyebrow" style="margin-top:72px">More builds</p>
@@ -553,45 +580,141 @@ apply();
     var n=t.matches('.stat')&&t.querySelector('strong');if(n)count(n)}})},{threshold:.08});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 
-  /* latest release: tag, version and APK link from GitHub */
-  function rel(repo,cb){
-    var key='rel:'+repo;
-    try{var c=JSON.parse(sessionStorage.getItem(key));if(c&&Date.now()-c.t<9e5)return cb(c.d)}catch(e){}
-    var H={headers:{Accept:'application/vnd.github+json'}},base='https://api.github.com/repos/'+repo+'/releases';
-    fetch(base+'/latest',H).then(function(r){
-      if(r.ok)return r.json();
-      return fetch(base+'?per_page=1',H).then(function(r){return r.ok?r.json():[]}).then(function(a){return a[0]})
-    }).then(function(r){
-      if(!r||!r.tag_name)return;
-      try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),d:r}))}catch(e){}
-      cb(r)}).catch(function(){})}
+  /* ---- live GitHub sync: latest release (tag, APK, notes) + README (intro, features, screenshots) ---- */
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function href(u,repo){u=u.trim();if(/^https?:\/\//i.test(u))return u;if(/^(#|mailto:|javascript:|data:)/i.test(u))return '';return 'https://github.com/'+repo+'/blob/HEAD/'+u.replace(/^\.?\//,'')}
+  function inline(p,t,repo){
+    t.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/).forEach(function(x){
+      var m;if(!x)return;
+      if(m=x.match(/^\*\*([^*]+)\*\*$/))p.appendChild(el('strong',null,m[1]));
+      else if(m=x.match(/^`([^`]+)`$/))p.appendChild(el('code',null,m[1]));
+      else if(m=x.match(/^\[([^\]]+)\]\(([^)]+)\)$/)){var u=href(m[2],repo);if(u){var a=el('a',null,m[1]);a.href=u;a.target='_blank';a.rel='noopener';p.appendChild(a)}else p.appendChild(document.createTextNode(m[1]))}
+      else p.appendChild(document.createTextNode(x))})}
+  function parse(md){
+    var S={_intro:[]},cur='_intro';
+    md.replace(/\r/g,'').replace(/```[\s\S]*?```/g,'').split('\n').forEach(function(l){
+      var h=l.match(/^##\s+(.+?)\s*$/);
+      if(h){cur=h[1].toLowerCase().replace(/[^a-z0-9 ]/g,'').trim();S[cur]=[]}
+      else if(!/^#\s/.test(l))S[cur].push(l)});
+    return S}
+  function paras(lines){
+    var out=[],buf=[];
+    lines.concat(['']).forEach(function(l){l=l.trim();
+      if(!l||/^(\[?!\[|<|---|\*\*\[|\[#|\||>)/.test(l)){if(buf.length){out.push(buf.join(' '));buf=[]}}else buf.push(l)});
+    return out}
+  function features(lines){
+    var ls=lines.map(function(l){return l.trim()}).filter(function(l){return l&&!/^---/.test(l)&&!/^\[#/.test(l)});
+    var head=function(l){return /^\*\*[^*]+\*\*$/.test(l)},out=[],g;
+    if(ls.some(head)){
+      ls.forEach(function(l){var b=l.match(/^[-*]\s+(.+)/);
+        if(head(l)){g={title:l.replace(/\*\*/g,''),items:[]};out.push(g)}else if(b&&g)g.items.push(b[1])});
+      return out.filter(function(x){return x.items.length})}
+    ls.forEach(function(l){var b=l.match(/^[-*]\s+(.+)/);if(!b)return;
+      var m=b[1].match(/^\*\*(.+?)\*\*(.*)$/);
+      if(!m){out.push({title:'',items:[b[1]],flat:1});return}
+      var d=m[2].replace(/^[,;:.\s]+/,'').replace(/^and\s+/i,'').replace(/\s*See the list below\.?$/i,'').trim();
+      d=d.charAt(0).toUpperCase()+d.slice(1);
+      out.push(d?{title:m[1].replace(/[.:]$/,''),items:[d],flat:1}:{title:'',items:[m[1]],flat:1})});
+    return out}
+  function shots(md,repo){
+    var re=/<img[^>]*?src="([^"]+)"|!\[([^\]]*)\]\(([^)\s]+)/g,m,seen={},out=[];
+    while((m=re.exec(md))){var u=m[1]||m[3];
+      if(!u||!/\.(png|jpe?g|webp|gif)(\?|$)/i.test(u))continue;
+      if(/^(https?:)?\/\//i.test(u)&&!/(raw|user-images)\.githubusercontent\.com|github\.com/i.test(u))continue;
+      if(/shields\.io|badge|camo\./i.test(u))continue;
+      if(!/^https?:/i.test(u))u='https://raw.githubusercontent.com/'+repo+'/HEAD/'+u.replace(/^\.?\//,'');
+      if(seen[u])continue;seen[u]=1;
+      var n=u.split('/').pop().replace(/\.\w+(\?.*)?$/,'').replace(/[_-]+/g,' ');
+      out.push([u,n.charAt(0).toUpperCase()+n.slice(1)])}
+    return out.slice(0,8)}
+  function ago(iso){var d=Math.floor((Date.now()-new Date(iso))/864e5);return d<=0?'today':d===1?'yesterday':d<30?d+' days ago':'on '+new Date(iso).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'})}
+  function stat(v,l,i){var d=el('div','stat fresh');d.style.animationDelay=i*70+'ms';d.appendChild(el('strong',null,v));d.appendChild(el('span',null,l));return d}
   function notes(r,id){
     var box=$('#'+id);if(!box||!r.body)return;
     var b=r.body,m=b.search(/\n#\s+\S/);if(m>0)b=b.slice(0,m);
     var items=[];b.split(/\r?\n/).forEach(function(l){var x=l.match(/^\s*[-*]\s+(.+)/);if(!x)return;
       var t=x[1].replace(/\*\*|`/g,'').trim(),f=t.match(/^.*?[.!?](?:\s|$)/);t=(f?f[0]:t).trim();
+      if(t.length>90&&t.indexOf(':')>8)t=t.slice(0,t.indexOf(':')).trim();
       if(t.length>130)t=t.slice(0,127).replace(/\s+\S*$/,'')+'\u2026';items.push(t)});
     if(!items.length)return;
     var h=box.querySelector('h4'),d=r.published_at?new Date(r.published_at):null;
     h.textContent="What's new in "+r.tag_name;
-    if(d&&!isNaN(d)){var sm=document.createElement('small');sm.textContent=d.toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'});h.appendChild(sm)}
+    if(d&&!isNaN(d)){var sm=el('small',null,d.toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'}));h.appendChild(sm)}
     var ul=box.querySelector('ul');ul.textContent='';
-    items.slice(0,5).forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+    items.slice(0,5).forEach(function(t){ul.appendChild(el('li',null,t))});
     box.hidden=false}
-  function wire(repo,tagId,apkId,verId,newId){
-    rel(repo,function(r){
-      notes(r,newId);
-      var tag=r.tag_name,t=$('#'+tagId),v=verId&&$('#'+verId),b=$('#'+apkId);
-      if(t)t.textContent=tag;
-      if(v)v.textContent=tag.replace(/^v/i,'');
-      var a=(r.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)})[0];
-      if(!b)return;
-      var l=b.querySelector('span');
-      if(a){b.href=a.browser_download_url;b.removeAttribute('target');b.title=a.name+' ('+tag+')';
-        if(l&&a.size)l.textContent=l.textContent.split(' \u00b7 ')[0]+' \u00b7 '+(a.size/1048576).toFixed(1)+' MB'}
-      else b.href=r.html_url||b.href})}
-  wire('introvert47/ori','oriTag','oriApk','oriVer','oriNew');
-  wire('introvert47/lumo','lumoTag','lumoApk',null,'lumoNew');
+  function getJSON(u){return fetch(u,{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  function load(repo){
+    var key='gh2:'+repo;
+    try{var c=JSON.parse(sessionStorage.getItem(key));if(c&&Date.now()-c.t<3e5)return Promise.resolve(c.d)}catch(e){}
+    return Promise.all([
+      getJSON('https://api.github.com/repos/'+repo+'/releases?per_page=30').catch(function(){return null}),
+      fetch('https://raw.githubusercontent.com/'+repo+'/HEAD/README.md').then(function(r){return r.ok?r.text():''}).catch(function(){return ''})
+    ]).then(function(a){
+      var rs=(a[0]||[]).filter(function(x){return !x.draft}),r=rs.filter(function(x){return !x.prerelease})[0]||rs[0];
+      var d={rel:r?{tag_name:r.tag_name,published_at:r.published_at,body:r.body||'',html_url:r.html_url,
+        assets:(r.assets||[]).map(function(x){return{name:x.name,size:x.size,browser_download_url:x.browser_download_url}})}:null,count:rs.length,readme:a[1]||''};
+      var fin=function(){if(d.rel||d.readme){try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),d:d}))}catch(e){}}return d};
+      if(d.readme&&shots(d.readme,repo).length)return fin();
+      return getJSON('https://api.github.com/repos/'+repo+'/contents/screenshots').then(function(l){
+        d.folder=l.filter(function(f){return f.type==='file'&&/\.(png|jpe?g|webp)$/i.test(f.name)}).map(function(f){return[f.download_url,f.name]})
+      }).catch(function(){}).then(fin)})}
+  function sync(C){
+    load(C.repo).then(function(d){
+      var r=d.rel;
+      if(r){
+        var t=$('#'+C.tag);if(t)t.textContent=r.tag_name;
+        var a=(r.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)})[0],b=$('#'+C.apk);
+        if(b){var l=b.querySelector('span');
+          if(a){b.href=a.browser_download_url;b.removeAttribute('target');b.title=a.name+' ('+r.tag_name+')';
+            if(l&&a.size)l.textContent=l.textContent.split(' \u00b7 ')[0]+' \u00b7 '+(a.size/1048576).toFixed(1)+' MB'}
+          else b.href=r.html_url||b.href}
+        notes(r,C.nw);
+        var st=$('#'+C.stats);
+        if(st){var tl=[[r.tag_name.replace(/^v/i,''),'Latest release'],[new Date(r.published_at).toLocaleDateString('en',{month:'short',day:'numeric'}),'Released '+ago(r.published_at)]];
+          if(a&&a.size)tl.push([(a.size/1048576).toFixed(1)+' MB','APK size']);
+          tl.push([d.count>=30?'30+':String(d.count),d.count===1?'Release':'Releases']);
+          st.textContent='';tl.forEach(function(x,i){st.appendChild(stat(x[0],x[1],i))})}}
+      if(!d.readme)return;
+      var S=parse(d.readme),ps=paras(S._intro),tg=$('#'+C.tl),t2=$('#'+C.t2);
+      if(ps.length&&tg){
+        var p0=ps[0].replace(/^\*\*([^*]+)\*\*$/,'$1'),fs=p0.match(/^.*?[.!?](?=\s|$)/),rest=ps.slice(1);
+        if(p0.length>200&&fs&&fs[0].length<p0.length){rest.unshift(p0.slice(fs[0].length).trim());p0=fs[0]}
+        tg.textContent='';inline(tg,p0,C.repo);
+        if(rest.length&&t2){t2.textContent='';inline(t2,rest.join(' '),C.repo);t2.hidden=false}}
+      var fk=Object.keys(S).filter(function(k){return /^(features|what is new|whats new|highlights)/.test(k)})[0];
+      var g=fk?features(S[fk]):[],ft=$('#'+C.feat);
+      if(ft&&g.length>=2){
+        ft.textContent='';ft.classList.remove('two');
+        g.slice(0,g[0]&&g[0].flat?8:6).forEach(function(x,i){
+          var c=el('div','col fresh');c.style.animationDelay=i*70+'ms';
+          if(x.title)c.appendChild(el('h4',null,x.title));
+          if(x.flat){var p=el('p','cdesc');inline(p,x.items[0],C.repo);c.appendChild(p)}
+          else{var ul=el('ul');x.items.slice(0,5).forEach(function(t){var li=el('li');inline(li,t,C.repo);ul.appendChild(li)});c.appendChild(ul)}
+          ft.appendChild(c)})}
+      var hw=S['how it works'],hl=$('#'+C.how);
+      if(hw&&hl){var its=hw.map(function(l){return l.trim().match(/^[-*]\s+(.+)/)}).filter(Boolean).map(function(m){return m[1]});
+        if(its.length){hl.textContent='';
+          its.slice(0,6).forEach(function(t){var li=el('li'),m=t.match(/^\*\*(.+?)\*\*\s*(.*)$/);
+            if(m){var f=m[2].match(/^.*?[.!?](?:\s|$)/);li.appendChild(el('strong',null,m[1]+' '));inline(li,(f?f[0]:m[2]).trim(),C.repo)}else inline(li,t,C.repo);
+            hl.appendChild(li)});
+          hl.hidden=false;var hn=$('#'+C.hn);if(hn)hn.hidden=true}}
+      if(C.note){var nt=$('#'+C.note);if(nt)nt.textContent='Open source under Apache 2.0. Not affiliated with Google.'}
+      if(C.wid&&S.widgets){var wp=paras(S.widgets)[0],wl=$('#'+C.wid);
+        if(wp&&wl){var parts=wp.replace(/\([^)]*\)/g,function(m){return m.replace(/,/g,'\u0001')}).replace(/\s+and\s+(?=[^,]+\.?$)/,', ').replace(/\.$/,'').split(/,\s*/).map(function(x){return x.replace(/\u0001/g,',').trim()}).filter(Boolean);
+          if(parts.length>3){wl.textContent='';parts.forEach(function(x){wl.appendChild(el('span','chip',x.charAt(0).toUpperCase()+x.slice(1)))});wl.hidden=false;var wh=$('#'+C.wid+'H');if(wh)wh.hidden=false}}}
+      var sh=shots(d.readme,C.repo),bx=$('#'+C.shots);
+      if(!sh.length&&d.folder&&d.folder.length){
+        var vn=r?r.tag_name.replace(/^v/i,''):'',pf=d.folder.filter(function(x){return x[1].indexOf(vn)===0}),use=pf.length>=2?pf:d.folder;
+        sh=use.slice(0,8).map(function(x){var n=x[1].replace(/\.\w+$/,'').replace(/[_-]+/g,' ').replace(/^[\d.]+\s+/,'');return[x[0],n.charAt(0).toUpperCase()+n.slice(1)]})}
+      if(bx&&sh.length){bx.textContent='';
+        sh.forEach(function(x){var f=el('figure','fresh'),im=new Image();im.loading='lazy';im.decoding='async';im.alt=x[1]+' screen of '+C.name;im.src=x[0];
+          im.onerror=function(){f.remove();if(!bx.children.length)bx.hidden=true};
+          f.appendChild(im);f.appendChild(el('figcaption',null,x[1]));bx.appendChild(f)});
+        bx.hidden=false}
+    }).catch(function(){})}
+  sync({repo:'introvert47/ori',name:'Ori',tag:'oriTag',apk:'oriApk',nw:'oriNew',stats:'oriStats',tl:'oriTagline',t2:'oriIntro2',feat:'oriFeat',how:'oriHow',hn:'oriHowNote',shots:'oriShots'});
+  sync({repo:'introvert47/lumo',name:'Lumo',tag:'lumoTag',apk:'lumoApk',nw:'lumoNew',stats:'lumoStats',tl:'lumoTagline',t2:'lumoIntro2',feat:'lumoFeat',note:'lumoNote',wid:'lumoWidgets',shots:'lumoShots'});
 
   /* scroll progress (rAF, passive) */
   var pr=$('#prog'),tick=false;
