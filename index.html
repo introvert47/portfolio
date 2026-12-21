@@ -225,10 +225,12 @@ dialog form{display:grid;gap:14px}
 .how li{font-size:14px;line-height:1.55;position:relative;padding-left:18px}
 .how li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--p);border-radius:50% 50% 50% 20%}
 .lumo .how li::before{background:var(--t)}
-.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px;margin:26px 0 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.shots figure{margin:0;flex:0 0 auto;scroll-snap-align:start}
-.shots img{display:block;height:min(430px,62vh);aspect-ratio:9/19;object-fit:contain;border-radius:26px;background:var(--bg)}
-.shots figcaption{font-size:12.5px;text-align:center;margin-top:8px;opacity:.8}
+
+[id$="Intro2"]{margin:-6px 0 22px}
+@media(min-width:821px){
+  .cols:not(.two)>.col:last-child:nth-child(3n+2){grid-column:span 2}
+  .cols:not(.two)>.col:last-child:nth-child(3n+1){grid-column:1/-1}
+}
 
 /* phone */
 @media(max-width:640px){
@@ -375,8 +377,6 @@ apply();
         <a class="btn out" href="https://github.com/introvert47/ori" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg>Source</a>
       </div>
 
-      <div class="shots" id="oriShots" hidden></div>
-
       <div class="stats" id="oriStats">
         <div class="stat"><strong id="oriVer">1.4</strong><span>Current release</span></div>
         <div class="stat"><strong>40</strong><span>Messages per 5 hours, signed in</span></div>
@@ -430,8 +430,6 @@ apply();
         <a class="btn" href="https://github.com/introvert47/lumo/releases/latest" target="_blank" rel="noopener" id="lumoApk" style="background:var(--t)"><svg class="ico"><use href="#i-dl"/></svg><span>Download APK</span></a>
         <a class="btn out" href="https://github.com/introvert47/lumo" target="_blank" rel="noopener" style="color:var(--t)"><svg class="ico"><use href="#i-gh"/></svg>Source</a>
       </div>
-
-      <div class="shots" id="lumoShots" hidden></div>
 
       <div class="stats" id="lumoStats">
         <div class="stat"><strong>22</strong><span>Widgets</span></div>
@@ -616,17 +614,6 @@ apply();
       d=d.charAt(0).toUpperCase()+d.slice(1);
       out.push(d?{title:m[1].replace(/[.:]$/,''),items:[d],flat:1}:{title:'',items:[m[1]],flat:1})});
     return out}
-  function shots(md,repo){
-    var re=/<img[^>]*?src="([^"]+)"|!\[([^\]]*)\]\(([^)\s]+)/g,m,seen={},out=[];
-    while((m=re.exec(md))){var u=m[1]||m[3];
-      if(!u||!/\.(png|jpe?g|webp|gif)(\?|$)/i.test(u))continue;
-      if(/^(https?:)?\/\//i.test(u)&&!/(raw|user-images)\.githubusercontent\.com|github\.com/i.test(u))continue;
-      if(/shields\.io|badge|camo\./i.test(u))continue;
-      if(!/^https?:/i.test(u))u='https://raw.githubusercontent.com/'+repo+'/HEAD/'+u.replace(/^\.?\//,'');
-      if(seen[u])continue;seen[u]=1;
-      var n=u.split('/').pop().replace(/\.\w+(\?.*)?$/,'').replace(/[_-]+/g,' ');
-      out.push([u,n.charAt(0).toUpperCase()+n.slice(1)])}
-    return out.slice(0,8)}
   function ago(iso){var d=Math.floor((Date.now()-new Date(iso))/864e5);return d<=0?'today':d===1?'yesterday':d<30?d+' days ago':'on '+new Date(iso).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'})}
   function stat(v,l,i){var d=el('div','stat fresh');d.style.animationDelay=i*70+'ms';d.appendChild(el('strong',null,v));d.appendChild(el('span',null,l));return d}
   function notes(r,id){
@@ -643,22 +630,26 @@ apply();
     var ul=box.querySelector('ul');ul.textContent='';
     items.slice(0,5).forEach(function(t){ul.appendChild(el('li',null,t))});
     box.hidden=false}
-  function getJSON(u){return fetch(u,{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  function getJSON(u){return fetch(u,{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok){window.__ghErr='HTTP '+r.status;throw 0}return r.json()},function(e){window.__ghErr='blocked or offline';throw e})}
+  function rver(md){var m=md.match(/version[-\s:]*\**\s*v?(\d+\.\d+(?:\.\d+)*)/i);return m&&m[1]}
+  function dbg(m){if(!/[?&]debug/.test(location.search))return;var f=document.querySelector('footer .wrap');if(f)f.appendChild(el('span',null,m))}
   function load(repo){
-    var key='gh2:'+repo;
-    try{var c=JSON.parse(sessionStorage.getItem(key));if(c&&Date.now()-c.t<3e5)return Promise.resolve(c.d)}catch(e){}
+    var key='gh3:'+repo,old=null;
+    try{old=JSON.parse(localStorage.getItem(key))}catch(e){}
+    if(old&&old.d&&Date.now()-old.t<6e5)return Promise.resolve(old.d);
+    var prev=old&&old.d||{};
     return Promise.all([
       getJSON('https://api.github.com/repos/'+repo+'/releases?per_page=30').catch(function(){return null}),
       fetch('https://raw.githubusercontent.com/'+repo+'/HEAD/README.md').then(function(r){return r.ok?r.text():''}).catch(function(){return ''})
     ]).then(function(a){
-      var rs=(a[0]||[]).filter(function(x){return !x.draft}),r=rs.filter(function(x){return !x.prerelease})[0]||rs[0];
-      var d={rel:r?{tag_name:r.tag_name,published_at:r.published_at,body:r.body||'',html_url:r.html_url,
-        assets:(r.assets||[]).map(function(x){return{name:x.name,size:x.size,browser_download_url:x.browser_download_url}})}:null,count:rs.length,readme:a[1]||''};
-      var fin=function(){if(d.rel||d.readme){try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),d:d}))}catch(e){}}return d};
-      if(d.readme&&shots(d.readme,repo).length)return fin();
-      return getJSON('https://api.github.com/repos/'+repo+'/contents/screenshots').then(function(l){
-        d.folder=l.filter(function(f){return f.type==='file'&&/\.(png|jpe?g|webp)$/i.test(f.name)}).map(function(f){return[f.download_url,f.name]})
-      }).catch(function(){}).then(fin)})}
+      var d={rel:prev.rel||null,count:prev.count||0,readme:a[1]||prev.readme||''};
+      if(a[0]){
+        var rs=a[0].filter(function(x){return !x.draft}),r=rs.filter(function(x){return !x.prerelease})[0]||rs[0];
+        d.count=rs.length;
+        d.rel=r?{tag_name:r.tag_name,published_at:r.published_at,body:r.body||'',html_url:r.html_url,
+          assets:(r.assets||[]).map(function(x){return{name:x.name,size:x.size,browser_download_url:x.browser_download_url}})}:null}
+      if(a[0]||a[1]){try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d:d}))}catch(e){}}
+      return d})}
   function sync(C){
     load(C.repo).then(function(d){
       var r=d.rel;
@@ -675,6 +666,9 @@ apply();
           if(a&&a.size)tl.push([(a.size/1048576).toFixed(1)+' MB','APK size']);
           tl.push([d.count>=30?'30+':String(d.count),d.count===1?'Release':'Releases']);
           st.textContent='';tl.forEach(function(x,i){st.appendChild(stat(x[0],x[1],i))})}}
+      if(!r&&d.readme){var rv=rver(d.readme),tc=$('#'+C.tag),vt=$('#oriVer');
+        if(rv){if(tc)tc.textContent='v'+rv;if(vt&&C.name==='Ori')vt.textContent=rv}}
+      dbg(C.name+': GitHub API '+(r?'ok':(window.__ghErr||'no release found'))+', README '+(d.readme?'ok':'failed'));
       if(!d.readme)return;
       var S=parse(d.readme),ps=paras(S._intro),tg=$('#'+C.tl),t2=$('#'+C.t2);
       if(ps.length&&tg){
@@ -703,18 +697,9 @@ apply();
       if(C.wid&&S.widgets){var wp=paras(S.widgets)[0],wl=$('#'+C.wid);
         if(wp&&wl){var parts=wp.replace(/\([^)]*\)/g,function(m){return m.replace(/,/g,'\u0001')}).replace(/\s+and\s+(?=[^,]+\.?$)/,', ').replace(/\.$/,'').split(/,\s*/).map(function(x){return x.replace(/\u0001/g,',').trim()}).filter(Boolean);
           if(parts.length>3){wl.textContent='';parts.forEach(function(x){wl.appendChild(el('span','chip',x.charAt(0).toUpperCase()+x.slice(1)))});wl.hidden=false;var wh=$('#'+C.wid+'H');if(wh)wh.hidden=false}}}
-      var sh=shots(d.readme,C.repo),bx=$('#'+C.shots);
-      if(!sh.length&&d.folder&&d.folder.length){
-        var vn=r?r.tag_name.replace(/^v/i,''):'',pf=d.folder.filter(function(x){return x[1].indexOf(vn)===0}),use=pf.length>=2?pf:d.folder;
-        sh=use.slice(0,8).map(function(x){var n=x[1].replace(/\.\w+$/,'').replace(/[_-]+/g,' ').replace(/^[\d.]+\s+/,'');return[x[0],n.charAt(0).toUpperCase()+n.slice(1)]})}
-      if(bx&&sh.length){bx.textContent='';
-        sh.forEach(function(x){var f=el('figure','fresh'),im=new Image();im.loading='lazy';im.decoding='async';im.alt=x[1]+' screen of '+C.name;im.src=x[0];
-          im.onerror=function(){f.remove();if(!bx.children.length)bx.hidden=true};
-          f.appendChild(im);f.appendChild(el('figcaption',null,x[1]));bx.appendChild(f)});
-        bx.hidden=false}
     }).catch(function(){})}
-  sync({repo:'introvert47/ori',name:'Ori',tag:'oriTag',apk:'oriApk',nw:'oriNew',stats:'oriStats',tl:'oriTagline',t2:'oriIntro2',feat:'oriFeat',how:'oriHow',hn:'oriHowNote',shots:'oriShots'});
-  sync({repo:'introvert47/lumo',name:'Lumo',tag:'lumoTag',apk:'lumoApk',nw:'lumoNew',stats:'lumoStats',tl:'lumoTagline',t2:'lumoIntro2',feat:'lumoFeat',note:'lumoNote',wid:'lumoWidgets',shots:'lumoShots'});
+  sync({repo:'introvert47/ori',name:'Ori',tag:'oriTag',apk:'oriApk',nw:'oriNew',stats:'oriStats',tl:'oriTagline',t2:'oriIntro2',feat:'oriFeat',how:'oriHow',hn:'oriHowNote'});
+  sync({repo:'introvert47/lumo',name:'Lumo',tag:'lumoTag',apk:'lumoApk',nw:'lumoNew',stats:'lumoStats',tl:'lumoTagline',t2:'lumoIntro2',feat:'lumoFeat',note:'lumoNote',wid:'lumoWidgets'});
 
   /* scroll progress (rAF, passive) */
   var pr=$('#prog'),tick=false;
