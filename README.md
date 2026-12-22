@@ -20,10 +20,6 @@ The Ori and Lumo cards read from GitHub each time the page loads:
 
 Results are cached for 10 minutes. If GitHub can't be reached, the page shows the last saved copy of the same content.
 
-## Run it
-
-Open `index.html` in a browser. To deploy, upload the file to any static host (Vercel, GitHub Pages, Cloudflare Pages).
-
 ## Built with
 
 HTML, CSS and vanilla JavaScript. Fonts are Roboto Flex and Roboto Mono from Google Fonts.
