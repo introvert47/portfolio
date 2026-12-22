@@ -16,9 +16,9 @@ My personal portfolio: a single `index.html`, designed with Material 3 Expressiv
 The Ori and Lumo cards read from GitHub each time the page loads:
 
 - Latest release tag, date, notes and APK size, and a download button that links to the newest `.apk`.
-- Intro, features and screenshots from each project's README.
+- Intro and features from each project's README.
 
-Results are cached for 5 minutes. If GitHub can't be reached, the page shows a saved copy of the same content.
+Results are cached for 10 minutes. If GitHub can't be reached, the page shows the last saved copy of the same content.
 
 ## Run it
 
