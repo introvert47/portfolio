@@ -346,7 +346,7 @@ apply();
     <div>
       <div class="badges">
         <span class="chip">Faisalabad, Pakistan</span>
-        <span class="chip t">Open to work</span>
+        <span class="chip t">Available for freelance</span>
       </div>
       <h1>Hamza<br><em>Nasir</em></h1>
       <p class="lead">I'm Hamza, a self-taught developer in Faisalabad. My two main projects are Ori, an AI companion for web and Android that remembers you and can message first, and Lumo, a Material You launcher for Android. I also build chatbots, a Windows cleanup tool and a webcam hand-tracking toy, mostly in Python and JavaScript.</p>
@@ -722,7 +722,8 @@ apply();
   $('#form').addEventListener('submit',function(e){
     e.preventDefault();var n=$('#cn').value.trim(),m=$('#ce').value.trim(),t=$('#cm').value.trim();
     location.href='mailto:hn3156259@gmail.com?subject='+encodeURIComponent('Portfolio contact from '+n)+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+m+'\n\n'+t);
-    $('#fb').innerHTML='Opening your email app. Nothing opened? <button type="button" id="copyMail">Copy hn3156259@gmail.com</button>';bindMail()});
+    var g='https://mail.google.com/mail/?view=cm&fs=1&to=hn3156259@gmail.com&su='+encodeURIComponent('Portfolio contact from '+n)+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+m+'\n\n'+t);
+    $('#fb').innerHTML='Opening your email app. Nothing opened? <a href="'+g+'" target="_blank" rel="noopener" style="color:var(--p);font-weight:600">Write it in Gmail</a> or <button type="button" id="copyMail">copy hn3156259@gmail.com</button>';bindMail()});
   $('#copyDiscord').onclick=function(){copy('introvert_49',function(){
     var t=$('#dcText');t.textContent='Copied!';$('#live').textContent='Discord handle copied';setTimeout(function(){t.textContent='introvert_49 · Copy'},1800)})};
 })();
